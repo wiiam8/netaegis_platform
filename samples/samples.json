@@ -1,0 +1,5 @@
+[
+ {"file":"demo_capture.pcap","name":"Capture réseau (PCAP)","kind":"pcap","description":"Capture brute de 10 minutes : trafic de bureau, un scan de ports, une force brute SSH et un DDoS. La plateforme reconstruit les flux elle-même."},
+ {"file":"demo_flows_labelled.csv","name":"Flux CICFlowMeter avec labels","kind":"csv","description":"8 heures de flux au format CIC-IDS2017, labels de référence inclus : la plateforme compare sa détection à la vérité terrain."},
+ {"file":"demo_flows_unlabelled.csv","name":"Flux sans labels (cas production)","kind":"csv","description":"Les mêmes flux sans label, comme ils arriveraient d'un vrai capteur : aucune vérité terrain, seulement la détection."}
+]

@@ -1,0 +1,22 @@
+# Dépendances de la plateforme NetAegis (API + interface web + détection)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+PyJWT>=2.8
+reportlab>=4.0
+dpkt>=1.9.8
+numpy
+pandas
+pyarrow
+scikit-learn
+xgboost
+joblib
+scipy
+pyyaml
+torch
+torch-geometric
+networkx
+# tests
+pytest
+httpx

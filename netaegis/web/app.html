@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetAegis — console</title><link rel="icon" href="/static/img/favicon.svg"><link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <div class="bg"><div class="orb" style="left:-8%;top:-10%;width:42%;height:50%"></div><div class="orb" style="right:-10%;bottom:-12%;width:40%;height:46%;--rot:40deg"></div></div>
+  <header class="top">
+    <a class="logo" href="/"><img src="/static/img/logo.svg" width="24" height="24" alt="">NetAegis</a>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="gap"><span class="pill sm" id="who"></span><button class="pill sm" id="logout">quitter</button></div>
+  </header>
+  <main class="main" id="view"></main>
+</div>
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-live="polite"></aside><div class="toast" id="toast"></div><div class="tip" id="tip"></div>
+<div class="login" id="login" hidden>
+  <div class="orb glow" style="left:50%;top:50%;width:70vmin;height:62vmin;margin:-31vmin 0 0 -35vmin"></div>
+  <form class="box" id="loginform"><img src="/static/img/logo.svg" width="38" height="38" alt=""><h1>Connexion</h1><p>Console d'analyse NetAegis</p>
+    <input type="text" id="lu" placeholder="Identifiant" autocomplete="username" value="admin"><input type="password" id="lp" placeholder="Mot de passe" autocomplete="current-password">
+    <div class="err" id="lerr"></div><button class="pill accent" style="width:100%;justify-content:center;padding:.8rem">se connecter</button>
+    <p style="margin:16px 0 0;font-size:.72rem">Démonstration : admin / netaegis-demo (à changer en production).</p></form>
+</div>
+<script src="/static/js/api.js"></script><script src="/static/js/charts.js"></script><script src="/static/js/app.js"></script>
+</body></html>

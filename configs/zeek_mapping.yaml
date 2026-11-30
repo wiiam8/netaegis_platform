@@ -1,0 +1,118 @@
+source: Zeek conn.log (JSON) -> features CICFlowMeter (CIC-IDS2017)
+direction: Fwd = initiateur (id.orig_h), Bwd = répondeur (id.resp_h).
+features:
+  Protocol:
+    status: exact
+    unit: numéro IANA
+    formula: tcp=6, udp=17, icmp=1
+    note: 'Autres protocoles : 0.'
+  Flow Duration:
+    status: approx
+    unit: µs
+    formula: duration * 1e6
+    note: 'Timeouts de CICFlowMeter et de Zeek différents : les connexions longues sont découpées autrement.'
+  Total Fwd Packets:
+    status: exact
+    unit: paquets
+    formula: orig_pkts
+    note: Fwd = initiateur de la connexion.
+  Total Backward Packets:
+    status: exact
+    unit: paquets
+    formula: resp_pkts
+    note: Bwd = répondeur.
+  Total Length of Fwd Packets:
+    status: approx
+    unit: octets
+    formula: orig_bytes
+    note: Zeek compte la charge utile TCP (numéros de séquence) ; retransmissions comptées différemment.
+  Total Length of Bwd Packets:
+    status: approx
+    unit: octets
+    formula: resp_bytes
+    note: Idem côté répondeur.
+  Flow Bytes/s:
+    status: approx
+    unit: octets/s
+    formula: (orig_bytes+resp_bytes)/duration
+    note: '0 si duration = 0 (CIC : inf, supprimé au nettoyage).'
+  Flow Packets/s:
+    status: approx
+    unit: paquets/s
+    formula: (orig_pkts+resp_pkts)/duration
+    note: 0 si duration = 0.
+  Fwd Packets/s:
+    status: approx
+    unit: paquets/s
+    formula: orig_pkts/duration
+    note: 0 si duration = 0.
+  Bwd Packets/s:
+    status: approx
+    unit: paquets/s
+    formula: resp_pkts/duration
+    note: 0 si duration = 0.
+  Avg Fwd Segment Size:
+    status: approx
+    unit: octets
+    formula: orig_bytes/orig_pkts
+    note: Moyenne de charge utile par paquet Fwd.
+  Avg Bwd Segment Size:
+    status: approx
+    unit: octets
+    formula: resp_bytes/resp_pkts
+    note: Moyenne de charge utile par paquet Bwd.
+  Average Packet Size:
+    status: approx
+    unit: octets
+    formula: (orig_bytes+resp_bytes)/(orig_pkts+resp_pkts)
+    note: Définition CIC légèrement différente (à vérifier).
+  Subflow Fwd Packets:
+    status: approx
+    unit: paquets
+    formula: orig_pkts
+    note: Sous-flux CIC ~ flux entier pour la plupart des flux.
+  Subflow Fwd Bytes:
+    status: approx
+    unit: octets
+    formula: orig_bytes
+    note: Idem.
+  Subflow Bwd Packets:
+    status: approx
+    unit: paquets
+    formula: resp_pkts
+    note: Idem.
+  Subflow Bwd Bytes:
+    status: approx
+    unit: octets
+    formula: resp_bytes
+    note: Idem.
+  Fwd Header Length:
+    status: approx
+    unit: octets
+    formula: orig_ip_bytes - orig_bytes
+    note: 'Inclut l''en-tête IP ; CIC compte l''en-tête de transport : écart systématique, à vérifier.'
+  Bwd Header Length:
+    status: approx
+    unit: octets
+    formula: resp_ip_bytes - resp_bytes
+    note: Idem.
+  FIN Flag Count:
+    status: approx
+    unit: paquets
+    formula: nombre de F/f dans history
+    note: history ne garde pas chaque paquet répété.
+  SYN Flag Count:
+    status: approx
+    unit: paquets
+    formula: nombre de S/h dans history
+    note: S = SYN, h = SYN-ACK (les deux portent SYN).
+  RST Flag Count:
+    status: approx
+    unit: paquets
+    formula: nombre de R/r dans history
+    note: Idem.
+  ACK Flag Count:
+    status: approx
+    unit: paquets
+    formula: nombre de A/a dans history
+    note: Idem.

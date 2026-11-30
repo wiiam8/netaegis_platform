@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetAegis — protégez votre réseau</title>
+<meta name="description" content="Détection d'intrusion réseau par graphes, 24 h/24 et 7 j/7. Analysez une capture, surveillez un réseau en direct, comprenez chaque alerte.">
+<link rel="icon" href="/static/img/favicon.svg"><link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="land">
+  <nav class="nav">
+    <a class="logo" href="/"><img src="/static/img/logo.svg" width="24" height="24" alt="">NetAegis</a>
+    <div class="links"><a href="#how">plateforme</a><a href="#week">24/7</a><a href="#benefits">atouts</a><a href="/api/docs">API</a></div>
+    <a class="pill white" href="/app">console</a>
+  </nav>
+
+  <header class="hero" id="hero">
+    <div class="orb glow" id="o1" style="left:22%;top:-4%;width:46%;height:62%"></div>
+    <div class="orb" id="o2" style="right:-9%;top:20%;width:24%;height:32%;--rot:40deg"></div>
+    <div class="orb glow" id="o3" style="left:13%;top:47%;width:50%;height:48%;--rot:280deg"></div>
+    <h1 class="a">protect</h1><h1 class="b">your</h1><h1 class="c">network</h1>
+    <p class="intro">détecter les attaques que les flux isolés ne montrent pas : scans, botnets, DDoS, force brute.</p>
+    <div class="stat s1"><span data-count="9">0</span><small>familles d'attaques reconnues</small></div>
+    <div class="stat s2">+<span data-count="69">0</span><small>features par flux analysé</small></div>
+    <div class="stat s3">24<small>heures sur 24, 7 jours sur 7</small></div>
+    <div class="verify"><span>analysez une capture en 30 secondes</span><a class="pill accent" href="/app#/scan">essayer</a></div>
+    <p class="copy1">votre réseau est un graphe : machines en nœuds, communications en arêtes. NetAegis lit les deux.</p>
+    <p class="copy2">En surveillant le trafic en continu, la plateforme repère les comportements anormaux, regroupe les alertes en incidents et explique chaque décision, de jour comme de nuit, en semaine comme le week-end.</p>
+  </header>
+
+  <div class="formats reveal">
+    <div class="fmt">PCAP<small>captures brutes</small></div><div class="fmt">CSV<small>CICFlowMeter</small></div>
+    <div class="fmt">Parquet<small>flux préparés</small></div><div class="fmt">Capteurs<small>API en continu</small></div>
+  </div>
+
+  <div class="band reveal"><p>des flux à l'incident : un analyste ne lit pas dix mille alertes, il traite une campagne.</p><a class="pill ghost" href="/app">ouvrir la console</a></div>
+
+  <section class="block" id="benefits">
+    <h2 class="reveal">ce que la plateforme apporte</h2>
+    <div class="cards">
+      <div class="bcard reveal"><h3>Détection par graphe et par flux</h3><p>Un modèle E-GraphSAGE lit le voisinage de chaque communication, un XGBoost juge chaque flux, un détecteur d'anomalies repère l'inconnu.</p></div>
+      <div class="bcard reveal"><div class="orb small" style="right:-30px;bottom:-40px;width:240px;height:230px;--rot:120deg"></div><h3>Explications et expertise métier</h3><p>Chaque alerte indique les features qui l'ont déclenchée et la position du flux par rapport au trafic normal.</p></div>
+      <div class="bcard reveal"><h3>Réponse proactive aux menaces</h3><p>Incidents priorisés, statuts de traitement, journal d'audit, webhook vers votre outil d'astreinte, rapport PDF.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h2 class="reveal">de la capture à la décision</h2>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><h4>Collecter</h4><p>Déposez un PCAP ou un CSV, ou branchez un capteur qui envoie ses flux à l'API.</p></div>
+      <div class="step reveal"><b>02</b><h4>Détecter</h4><p>Reconstruction des flux, 69 features, trois modèles complémentaires, seuils par profil.</p></div>
+      <div class="step reveal"><b>03</b><h4>Comprendre</h4><p>Graphe des hôtes, chronologie, contributions par feature, comparaison au trafic bénin.</p></div>
+      <div class="step reveal"><b>04</b><h4>Traiter</h4><p>Accusé de réception, résolution, faux positif, notes, export PDF, CSV et JSON.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="week">
+    <div class="week reveal">
+      <h3>Une semaine entière, sans trou</h3>
+      <p>Les jeux de données publics ne couvrent que les heures de bureau. La plateforme, elle, tourne en continu : volumes attendus appris par heure et par type de jour, seuils recalibrables sur votre propre trafic, alerte quand un capteur se tait.</p>
+      <svg id="weekmap" class="chart" viewBox="0 0 960 150" preserveAspectRatio="none" role="img" aria-label="Carte de chaleur illustrative d'une semaine"></svg>
+    </div>
+  </section>
+
+  <footer class="footer"><span>NetAegis · projet de recherche GNN-IDS (CIC-IDS2017)</span><span>Les modèles livrés avec la démonstration sont entraînés sur du trafic simulé : réentraînez-les sur vos données avant tout usage réel.</span></footer>
+</div>
+<script src="/static/js/landing.js"></script>
+</body></html>

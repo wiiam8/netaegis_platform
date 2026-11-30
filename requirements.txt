@@ -1,0 +1,16 @@
+pandas
+numpy
+pyarrow
+scikit-learn
+xgboost
+shap
+scipy
+matplotlib
+pyyaml
+pytest
+joblib
+torch
+torch-geometric
+networkx
+streamlit
+plotly

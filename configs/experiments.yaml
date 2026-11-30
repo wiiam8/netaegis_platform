@@ -1,0 +1,74 @@
+# Configuration des expériences (M1, M2, M4). Chemins relatifs à la racine du dépôt.
+paths:
+  predictions: data/processed/predictions   # <modèle>_<split>.parquet (format commun, graines concaténées)
+  fake_predictions: data/interim/fake_predictions
+  checkpoints: models/exp
+  reports: reports/experiments
+  embeddings: data/processed/embeddings
+  explanations: data/processed/explanations.json   # lu par le dashboard (page Explications)
+
+data_source: real            # real | fake (fake : data/interim/fake_flows.parquet, pour tester)
+seeds: [42, 43, 44, 45, 46, 47]   # 5 à 10 graines (Wilcoxon exact : p minimal 0,031 avec 6 graines)
+
+graph:
+  representation: A          # A = hôtes (noyau) | B = IP+port (ablation E6)
+  window_s: 300              # fenêtre glissante causale W en secondes ; 0 = sans fenêtre (passé du jour, plafonné)
+  step_s: null               # pas P ; null => W/4 (sans fenêtre : 60)
+  max_edges: 40000           # plafond d'arêtes par snapshot (les plus récentes)
+  node_identity: false       # true : embedding appris par IP (E6 « sans remappage », risque de fuite par identifiant)
+
+model:
+  hidden: 64
+  layers: 2
+  heads: 4                   # GAT
+  edge_skip: true            # E-GraphSAGE : classifieur aussi alimenté par les features du flux (false = version fidèle à l'article)
+  dropout: 0.2
+
+train:
+  epochs: 12
+  lr: 0.003
+  weight_decay: 0.0001
+  steps_per_epoch: 300       # snapshots tirés par époque
+  accum: 2                   # snapshots par pas d'optimisation (8 était trop lent : plateau « tout bénin » constaté)
+  loss: weighted_ce          # weighted_ce | focal
+  focal_gamma: 2.0
+  benign_keep: 0.3           # part des cibles bénignes gardées dans la perte (entraînement uniquement)
+  patience: 5
+  min_epochs: 6              # pas d'arrêt précoce avant : les GNN peuvent rester sur un plateau au début
+  val_steps: 150             # snapshots de validation pour l'arrêt précoce
+  device: auto
+
+tabular:
+  max_train_rows: 600000     # sous-échantillonnage du bénin au-delà (entraînement uniquement)
+  rf_grid: {n_estimators: [100, 200], max_depth: [null, 24]}
+  xgb_grid: {n_estimators: [200, 400], max_depth: [6, 10], learning_rate: [0.1]}
+  min_class_flows: 20        # classes du multiclasse : présentes dans train, val et test
+
+eval:
+  tpr_target: 0.95
+  fpr_target: 0.01
+  bootstrap_n: 200
+  bootstrap_block_s: 300     # blocs temporels (les flux voisins sont corrélés)
+  bootstrap_max_flows: 300000
+  alpha: 0.05
+  reference_model: rf        # modèle de référence des tests statistiques
+
+experiments:
+  e4_windows: [0, 60, 300]           # E4 : sans fenêtre, 60 s, 5 min (W choisi sur la validation uniquement)
+  e5_seeds: [42, 43, 44]             # E5 : moins de graines par pli (coût) ; 3 minimum pour un écart-type
+  e5_models: [rf, e_graphsage, graphsage]
+  e5_kind: day                       # day (leave-one-day-out). Plis par famille : python -m src.data.p2 puis kind: family
+  e1_models: [rf, xgboost, graphsage, e_graphsage, gat, gcn]
+  e2_models: [rf, xgboost, graphsage, e_graphsage, gat, gcn]
+
+explain:
+  shap_sample: 2000          # flux de test expliqués par SHAP (toutes les attaques jusqu'à la moitié, le reste en bénin)
+  shap_top: 15
+  gnn_n_flows: 20            # flux expliqués par GNNExplainer (vrais positifs, faux positifs, attaques manquées)
+  gnn_epochs: 150
+  gnn_lr: 0.05
+  size_coeff: 0.005          # pénalité de taille du masque d'arêtes
+  entropy_coeff: 0.1
+  feature_size_coeff: 0.02
+  removal_k: 5               # éléments retirés pour la validation par retrait
+  random_draws: 20

@@ -1,0 +1,32 @@
+data/
+!data/
+data/*
+!data/raw/
+!data/interim/
+!data/processed/
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+__pycache__/
+*.py[cod]
+.venv/
+*.parquet
+*.joblib
+
+# M3
+models/m3/
+*.pt
+reports/m3/*dummy*
+
+# NetAegis : données d'exécution (jamais commitées)
+data/platform/
+.env
+logs/
+
+# modèles de démonstration livrés avec la plateforme (≈22 Mo)
+!models/netaegis/
+!models/netaegis/*

@@ -1,0 +1,50 @@
+# Configuration de la partie M3 (auto-supervisé, dashboard, démo Zeek).
+# Les chemins sont relatifs à la racine du dépôt.
+paths:
+  embeddings: data/processed/embeddings      # <encodeur>/<split>.npz
+  predictions: data/processed/predictions    # <modèle>_<split>.parquet (format commun)
+  fake_predictions: data/interim/fake_predictions
+  checkpoints: models/m3
+  reports: reports/m3
+  explanations: data/processed/explanations.json   # écrit par src/explain (M1/M2), lu par le dashboard
+  zeek: data/zeek                            # PCAP, conn.log, sorties de la démo
+
+# "fake" = data/interim/fake_flows.parquet (M4, train bénin seul) ; "synthetic" = data/interim/synthetic_flows.parquet ; "real" = data/processed/{train,val,test}.parquet
+data_source: real
+
+encoder:
+  name: dummy          # nom du dossier d'embeddings (dummy, egraphsage, ...)
+  dim: 64              # dimension des embeddings factices (R1)
+  seed: 42
+
+mae:
+  chunk_len: 64        # nombre de flux consécutifs (même jour) par séquence
+  mask_ratio: 0.25     # part des flux masqués à l'entraînement
+  eval_mask_stride: 4  # à l'évaluation chaque flux est masqué une fois (1/stride masqués par passe)
+  d_model: 128
+  n_heads: 4
+  n_layers: 3
+  ff_mult: 4
+  dropout: 0.1
+  causal: true         # un flux ne voit que les flux antérieurs de sa séquence (règle 5.2)
+
+train:
+  epochs: 20
+  batch_size: 128      # en séquences
+  lr: 0.001
+  weight_decay: 0.0001
+  max_benign_train: 500000
+  patience: 5
+  seeds: [42, 43, 44, 45, 46]
+  device: auto
+
+threshold:
+  method: benign_quantile   # benign_quantile | max_f1 (toujours choisi sur la validation)
+  quantile: 0.99
+
+zeek:
+  day: Friday
+  pcap: data/zeek/Friday-WorkingHours.pcap
+  local_offset_hours: 3     # ts_end CIC = heure locale lue comme UTC ; UTC = local + 3 h (cf. relabel.py)
+  overlap_tolerance_s: 60   # résolution d'horodatage CIC (1 min pour 7 fichiers sur 8)
+  min_status: approx        # exact | approx : features Zeek retenues pour la démo

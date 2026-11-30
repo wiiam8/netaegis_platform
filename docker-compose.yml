@@ -1,0 +1,16 @@
+services:
+  netaegis:
+    build: .
+    image: netaegis:1.0
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes:
+      - netaegis-data:/data
+      # modèles réentraînés sur vos données : décommentez pour remplacer ceux de l'image
+      # - ./models/netaegis:/app/models/netaegis:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  netaegis-data:

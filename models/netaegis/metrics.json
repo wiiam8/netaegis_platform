@@ -1,0 +1,224 @@
+{
+ "gnn_training": {
+  "train_s": 2.134848117828369,
+  "val_best": 1.0,
+  "path": "models/netaegis/e_graphsage.pt"
+ },
+ "val": {
+  "n": 75515,
+  "n_attack": 9180,
+  "pr_auc": 0.9982408314186816,
+  "roc_auc": 0.9998039117156875,
+  "f1": 0.9712741149035404,
+  "recall": 0.9981481481481481,
+  "fpr": 0.007914374010703249,
+  "precision": 0.9458092485549133,
+  "per_class": {
+   "Bot": {
+    "n": 223,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "DDoS": {
+    "n": 1336,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "DoS Hulk": {
+    "n": 1460,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "DoS slowloris": {
+    "n": 238,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "FTP-Patator": {
+    "n": 1022,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "Infiltration": {
+    "n": 68,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "PortScan": {
+    "n": 2502,
+    "recall": 0.9932054356514788,
+    "typed_correctly": 0.9920063948840927
+   },
+   "SSH-Patator": {
+    "n": 1255,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "Web Attack - Brute Force": {
+    "n": 1076,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   }
+  },
+  "fpr_office": 0.005536419922659172,
+  "fpr_offhours": 0.013833368398905954,
+  "n_benign_offhours": 19012
+ },
+ "test": {
+  "n": 75102,
+  "n_attack": 8857,
+  "pr_auc": 0.9989678240599675,
+  "roc_auc": 0.9998965831016212,
+  "f1": 0.9716825814948963,
+  "recall": 0.9995483798125776,
+  "fpr": 0.007728885198882935,
+  "precision": 0.9453283502402563,
+  "per_class": {
+   "Bot": {
+    "n": 201,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "DDoS": {
+    "n": 1417,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "DoS Hulk": {
+    "n": 2733,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "DoS slowloris": {
+    "n": 251,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "FTP-Patator": {
+    "n": 1557,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "Infiltration": {
+    "n": 109,
+    "recall": 1.0,
+    "typed_correctly": 0.9724770642201835
+   },
+   "PortScan": {
+    "n": 559,
+    "recall": 0.9928443649373881,
+    "typed_correctly": 0.9928443649373881
+   },
+   "SSH-Patator": {
+    "n": 891,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   },
+   "Web Attack - Brute Force": {
+    "n": 1139,
+    "recall": 1.0,
+    "typed_correctly": 1.0
+   }
+  },
+  "fpr_office": 0.005483338273277723,
+  "fpr_offhours": 0.01330808479301457,
+  "n_benign_offhours": 19011
+ },
+ "test_by_profile": {
+  "strict": {
+   "recall": 0.9919837416732528,
+   "fpr": 0.0035625330213601026,
+   "precision": 0.9738417202394147,
+   "f1": 0.9828290172828458,
+   "fpr_office": 0.00275225473176102,
+   "fpr_offhours": 0.005575719320393456
+  },
+  "balanced": {
+   "recall": 0.9995483798125776,
+   "fpr": 0.007728885198882935,
+   "precision": 0.9453283502402563,
+   "f1": 0.9716825814948963,
+   "fpr_office": 0.005483338273277723,
+   "fpr_offhours": 0.01330808479301457
+  },
+  "sensitive": {
+   "recall": 1.0,
+   "fpr": 0.021797871537474527,
+   "precision": 0.8598194350063101,
+   "f1": 0.9246267877649024,
+   "fpr_office": 0.02195452428335521,
+   "fpr_offhours": 0.02140865814528431
+  }
+ },
+ "office_only_baseline": {
+  "recall": 0.9998870949531444,
+  "fpr": 0.005902332251490679,
+  "fpr_office": 0.004805860185459626,
+  "fpr_offhours": 0.00862658460891063,
+  "f1": 0.9783473265576668,
+  "pr_auc": 0.9997125532812635
+ },
+ "importance": [
+  {
+   "feature": "Fwd Packet Length Min",
+   "importance": 0.14152168684417585
+  },
+  {
+   "feature": "Init_Win_bytes_backward",
+   "importance": 0.10935576804958705
+  },
+  {
+   "feature": "Bwd IAT Total",
+   "importance": 0.09531159171969635
+  },
+  {
+   "feature": "Packet Length Mean",
+   "importance": 0.08258999250662613
+  },
+  {
+   "feature": "Protocol",
+   "importance": 0.08078424898940303
+  },
+  {
+   "feature": "Total Backward Packets",
+   "importance": 0.04419189255459292
+  },
+  {
+   "feature": "Subflow Fwd Packets",
+   "importance": 0.04018802361254677
+  },
+  {
+   "feature": "Total Fwd Packets",
+   "importance": 0.039428604799828036
+  },
+  {
+   "feature": "ACK Flag Count",
+   "importance": 0.03216463009839616
+  },
+  {
+   "feature": "Max Packet Length",
+   "importance": 0.031442156485970534
+  },
+  {
+   "feature": "Packet Length Std",
+   "importance": 0.03135237280970128
+  },
+  {
+   "feature": "Bwd Packet Length Max",
+   "importance": 0.02138660886489138
+  },
+  {
+   "feature": "PSH Flag Count",
+   "importance": 0.020672957121754442
+  },
+  {
+   "feature": "Subflow Bwd Packets",
+   "importance": 0.01841141895669397
+  },
+  {
+   "feature": "Bwd Packet Length Min",
+   "importance": 0.018373695128866187
+  }
+ ],
+ "n_train": 78060
+}
