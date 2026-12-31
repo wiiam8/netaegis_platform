@@ -1,0 +1,16 @@
+modele,graine,epoques,meilleure_epoque,val_pr_auc_max,perte_derniere_epoque,arret_anticipe,duree_mediane_epoque_s
+mlp_feat_det_v3,42,13,8,0.9922,0.0043,True,173
+mlp_feat_det_v3,43,19,14,0.9953,0.0014,True,110
+mlp_feat_det_v3,44,15,10,0.9958,0.0057,True,158
+mlp_feat_det_v3,45,18,13,0.9965,0.0017,True,150
+mlp_feat_det_v3,46,13,8,0.9925,0.0037,True,132
+e6_B1_det_v3,42,10,5,0.9252,0.0074,True,223
+e6_B1_det_v3,43,17,12,0.974,0.0026,True,178
+e6_B1_det_v3,44,13,8,0.9692,0.0058,True,131
+e6_B1_det_v3,45,12,7,0.9626,0.0055,True,129
+e6_B1_det_v3,46,16,11,0.9608,0.0021,True,129
+mlp_only_det_v3,42,48,39,0.6614,0.0205,True,17
+mlp_only_det_v3,43,38,29,0.6346,0.0226,True,16
+mlp_only_det_v3,44,31,22,0.6006,0.0248,True,17
+mlp_only_det_v3,45,28,19,0.5759,0.0284,True,17
+mlp_only_det_v3,46,35,26,0.7266,0.0224,True,17

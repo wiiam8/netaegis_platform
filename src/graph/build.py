@@ -1,197 +1,168 @@
-"""Graphe causal des flux (M1) : table d'arêtes, fenêtres glissantes causales, snapshots PyG.
+"""M1 : construction du graphe de flux (représentations A/B) et snapshots causaux.
 
-Un flux est une ARÊTE (hôte source -> hôte destination) avec ses features, son label et `ts_end`.
-Aucune IP en clair dans les features ; les IP servent seulement à construire la structure.
+Principe
+--------
+1. `build_graph` construit UN graphe global (tous les splits) trié par (ts_end, flow_id).
+   Chaque flux = une arête orientée src -> dst, avec ses features (edge_attr), son label (y),
+   son ts_end (ts) et son split (split_id : 0 train, 1 val, 2 test).
+2. `causal_snapshots` découpe ce graphe en snapshots : pour prédire les flux dont le
+   ts_end vaut t, le snapshot ne contient que les arêtes de l'univers avec ts_end <= t
+   (règle du guide §5.2 ; les ex-aequo sont considérés simultanés donc visibles).
+   Univers : train -> {train} ; val -> {train, val} ; test -> {train, val, test}.
+3. `assert_causal` vérifie la règle (à appeler dans les tests ET dans la boucle de données).
 
-Causalité (guide, 5.2 et 5.3) : un flux n'est connu qu'à sa fin. Pour prédire les flux d'un pas
-(ts_end dans [s*P, (s+1)*P[), le contexte est l'ensemble des flux du MÊME jour dont ts_end est dans
-[T-W, T[ avec T = (s+1)*P, tous splits confondus (features et structure seulement : les labels ne
-servent jamais de feature). Aucun flux postérieur à la fin du pas n'est visible. L'avance maximale
-visible par un flux est donc < P (borne documentée : P est inférieur à la résolution d'horodatage de 1 min de 7 fichiers CIC sur 8,
-l'ordre fin à l'intérieur d'une minute est de toute façon inconnaissable). Hiérarchie des splits : voir `make_snapshot`.
+Adapter `GraphCols` aux noms réels de src/data/schema.py.
 """
+from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Iterator
+from dataclasses import dataclass
+from typing import Iterator, Sequence
 
 import numpy as np
 import pandas as pd
 import torch
+from torch_geometric.data import Data
 
-SPLIT_CODE = {"train": 0, "val": 1, "test": 2}
+SPLIT_IDS = {"train": 0, "val": 1, "test": 2}
+
+try:  # constantes officielles de M4
+    from src.data.schema import ID_COLS, META_COLS, TARGET_COLS
+except ImportError:  # repli (tests hors dépôt)
+    ID_COLS = ["flow_id", "src_ip", "dst_ip", "src_port", "dst_port", "ts_end"]
+    TARGET_COLS = ["label_bin", "label_multi"]
+    META_COLS = ["split", "day"]
 
 
-@dataclass
-class EdgeTable:
-    """Tous les flux, triés par (jour, ts_end). Les fenêtres sont des tranches contiguës par jour."""
-
-    x: np.ndarray                 # [E, F] float32 (features normalisées)
-    src: np.ndarray               # [E] int64 : id de nœud (représentation A ou B)
-    dst: np.ndarray
-    ts: np.ndarray                # [E] float64
-    day: np.ndarray               # [E] int32
-    split: np.ndarray             # [E] int8 (0 train, 1 val, 2 test, -1 autre)
-    y_bin: np.ndarray             # [E] int8
-    y_multi: np.ndarray           # [E] int16 : indice dans `classes`, -1 si hors classes
-    flow_id: np.ndarray           # [E] objet
-    day_bounds: list[tuple[int, int]]
-    features: list[str]
-    classes: list[str]
-    n_nodes: int
-    representation: str = "A"
-    extra: dict = field(default_factory=dict)
-
-    def __len__(self) -> int:
-        return len(self.ts)
+def feature_columns(df: pd.DataFrame) -> list[str]:
+    """Features = toutes les colonnes hors ID / cibles / méta (jamais de liste en dur)."""
+    excluded = set(ID_COLS + TARGET_COLS + META_COLS)
+    return [c for c in df.columns if c not in excluded]
 
 
 @dataclass
-class Snapshot:
-    """Graphe d'une fenêtre : arêtes [lo, hi) de la table, prédiction sur `pred_mask`."""
-
-    x: torch.Tensor               # [m, F]
-    edge_index: torch.Tensor      # [2, m] indices locaux de nœuds
-    node_global: torch.Tensor     # [n] ids globaux (pour l'embedding d'identité facultatif)
-    y: torch.Tensor               # [m] binaire
-    y_multi: torch.Tensor         # [m] classe ou -1
-    pred_mask: torch.Tensor       # [m] bool : flux à prédire (dernier pas, split cible)
-    edge_global: torch.Tensor      # [m] indices dans la table
-
-    @property
-    def n_nodes(self) -> int:
-        return int(self.node_global.numel())
+class GraphCols:
+    """Noms de colonnes du Parquet (à aligner sur schema.py)."""
+    flow_id: str = "flow_id"
+    src_ip: str = "src_ip"
+    src_port: str = "src_port"
+    dst_ip: str = "dst_ip"
+    dst_port: str = "dst_port"
+    ts: str = "ts_end"
+    label: str = "label_bin"
+    split: str = "split"
 
 
-def build_edge_table(
-    frames: dict[str, pd.DataFrame],
-    features: list[str],
-    classes: list[str],
-    representation: str = "A",
-    seed: int = 0,
-) -> EdgeTable:
-    """Construit la table d'arêtes depuis {split: DataFrame} (schéma M4 : flow_id, IP, ports, ts_end, labels, day).
+def _ts_seconds(s: pd.Series) -> np.ndarray:
+    if np.issubdtype(s.dtype, np.datetime64):
+        return s.astype("int64").to_numpy() / 1e9
+    return s.to_numpy(dtype=np.float64, copy=True)
 
-    representation A : nœuds = IP (hôtes). B : nœuds = (IP, port). Les identifiants sont remappés
-    aléatoirement (graine fixe) : aucune information d'adresse n'est exposée.
+
+def make_node_ids(df: pd.DataFrame, cols: GraphCols, mode: str = "host",
+                  remap_seed: int | None = 0):
+    """Retourne (src_idx, dst_idx, n_nodes).
+
+    mode "host"    : nœud = IP                (représentation A, noyau)
+    mode "ip_port" : nœud = (IP, port)        (représentation B, comme l'article)
+    remap_seed     : permutation aléatoire fixée des identifiants (None = sans remappage,
+                     pour l'ablation E6). Les features des nœuds étant constantes, le
+                     remappage ne change pas le modèle ; il garantit surtout qu'aucun
+                     identifiant exploitable ne circule (ordre d'apparition, etc.).
     """
-    if representation not in {"A", "B"}:
-        raise ValueError("representation doit valoir 'A' ou 'B'.")
-    parts = []
-    for name, frame in frames.items():
-        part = frame[["flow_id", "src_ip", "dst_ip", "src_port", "dst_port", "ts_end", "day", "label_bin", "label_multi"]].copy()
-        part["_split"] = SPLIT_CODE.get(name, -1)
-        part["_row"] = np.arange(len(frame))
-        part["_src_frame"] = name
-        parts.append((part, frame[features].to_numpy(np.float32)))
-    meta = pd.concat([p for p, _ in parts], ignore_index=True)
-    x = np.concatenate([m for _, m in parts], axis=0)
-
-    day_codes, day_names = pd.factorize(meta["day"].astype(str), sort=True)
-    order = np.lexsort((meta["ts_end"].to_numpy(), day_codes))
-    meta, x, day_codes = meta.iloc[order].reset_index(drop=True), x[order], day_codes[order]
-
-    if representation == "A":
-        keys_src, keys_dst = meta["src_ip"].astype(str), meta["dst_ip"].astype(str)
+    if mode == "host":
+        ks = df[cols.src_ip].astype(str)
+        kd = df[cols.dst_ip].astype(str)
+    elif mode == "ip_port":
+        ks = df[cols.src_ip].astype(str) + ":" + df[cols.src_port].astype(str)
+        kd = df[cols.dst_ip].astype(str) + ":" + df[cols.dst_port].astype(str)
     else:
-        keys_src = meta["src_ip"].astype(str) + ":" + meta["src_port"].astype(str)
-        keys_dst = meta["dst_ip"].astype(str) + ":" + meta["dst_port"].astype(str)
-    codes, uniques = pd.factorize(pd.concat([keys_src, keys_dst], ignore_index=True))
-    perm = np.random.default_rng(seed).permutation(len(uniques))  # remappage aléatoire des identifiants
-    codes = perm[codes]
-    n = len(meta)
+        raise ValueError(f"mode inconnu: {mode}")
+    codes, uniques = pd.factorize(pd.concat([ks, kd], ignore_index=True))
+    n = len(df)
+    src, dst = codes[:n], codes[n:]
+    if remap_seed is not None:
+        perm = np.random.default_rng(remap_seed).permutation(len(uniques))
+        src, dst = perm[src], perm[dst]
+    return src.astype(np.int64), dst.astype(np.int64), len(uniques)
 
-    class_index = {c: i for i, c in enumerate(classes)}
-    y_multi = meta["label_multi"].astype(str).map(class_index).fillna(-1).astype(np.int16).to_numpy()
-    bounds, start = [], 0
-    for d in range(len(day_names)):
-        count = int((day_codes == d).sum())
-        bounds.append((start, start + count))
-        start += count
-    return EdgeTable(
-        x=x, src=codes[:n].astype(np.int64), dst=codes[n:].astype(np.int64), ts=meta["ts_end"].to_numpy(np.float64),
-        day=day_codes.astype(np.int32), split=meta["_split"].to_numpy(np.int8), y_bin=meta["label_bin"].to_numpy(np.int8),
-        y_multi=y_multi, flow_id=meta["flow_id"].to_numpy(object), day_bounds=bounds, features=list(features),
-        classes=list(classes), n_nodes=len(uniques), representation=representation, extra={"days": list(day_names)},
+
+def build_graph(df: pd.DataFrame, feature_cols: Sequence[str], cols: GraphCols = GraphCols(),
+                node_mode: str = "host", remap_seed: int | None = 0) -> Data:
+    """Graphe global trié par (ts_end, flow_id). `df` contient train+val+test."""
+    df = df.sort_values([cols.ts, cols.flow_id], kind="mergesort").reset_index(drop=True)
+    src, dst, n_nodes = make_node_ids(df, cols, node_mode, remap_seed)
+    feats = df[list(feature_cols)].to_numpy(dtype=np.float32, copy=True)
+    g = Data(
+        edge_index=torch.from_numpy(np.stack([src, dst])),
+        edge_attr=torch.from_numpy(feats),
+        y=torch.from_numpy(df[cols.label].to_numpy(dtype=np.int64)),
+        ts=torch.from_numpy(_ts_seconds(df[cols.ts])),
+        split_id=torch.from_numpy(
+            df[cols.split].astype(str).map(SPLIT_IDS).to_numpy(dtype=np.int64, copy=True)),
+        row_id=torch.arange(len(df)),            # identifiant numérique interne
+        num_nodes=n_nodes,
     )
+    g.flow_ids = df[cols.flow_id].astype(str).to_numpy()   # flow_id (chaînes) de M4
+    g.num_edge_features = feats.shape[1]
+    return g
 
 
-def resolve_step(window_s: float, step_s: float | None) -> float:
-    if step_s:
-        return float(step_s)
-    return max(float(window_s) / 4.0, 1.0) if window_s else 60.0
+def _subgraph(g: Data, sel: torch.Tensor, target_mask: torch.Tensor) -> Data:
+    ei = g.edge_index[:, sel]
+    nodes, inv = torch.unique(ei.flatten(), return_inverse=True)
+    # x : vecteur de 1, dimension = nb de features d'arête (Algorithme 1, ligne 1)
+    x = torch.ones(nodes.numel(), g.num_edge_features)
+    return Data(x=x, edge_index=inv.view(2, -1), edge_attr=g.edge_attr[sel], y=g.y[sel],
+                ts=g.ts[sel], row_id=g.row_id[sel], target_mask=target_mask,
+                n_id=nodes, e_id=sel)
 
 
-def snapshot_specs(table: EdgeTable, target: str | tuple[str, ...], window_s: float, step_s: float | None, max_edges: int) -> list[tuple[int, int, int]]:
-    """Liste de (lo, hi, pred_lo) : la fenêtre est table[lo:hi], les flux cibles sont ceux de [pred_lo, hi) du split cible.
+UNIVERSE = {"train": ("train",), "val": ("train", "val"), "test": ("train", "val", "test")}
 
-    window_s = 0 : tout le passé du jour (plafonné à `max_edges`). Chaque flux cible apparaît dans exactement un snapshot.
+
+def causal_snapshots(g: Data, target_split: str, step: float = 0.0,
+                     window: float | None = None, keep_prob: float = 1.0,
+                     seed: int = 0, shuffle: bool = False) -> Iterator[Data]:
+    """Génère des snapshots causaux. Les flux de `target_split` sont les cibles (target_mask).
+
+    step   : 0 -> un snapshot par valeur distincte de ts_end (EXACT, causal strict au sens ts<=t).
+             >0 -> cibles regroupées par tranche de `step` secondes (plus rapide ; une cible peut
+             voir des arêtes plus tardives de < step secondes : fuite bornée, à documenter).
+    window : None -> tout le passé de l'univers ; sinon W secondes (fenêtres glissantes §5.3).
+    keep_prob : < 1 -> ne génère qu'une fraction aléatoire des snapshots (entraînement seulement ;
+                JAMAIS pour val/test, sinon des flux ne seraient pas prédits).
+    shuffle : ordre aléatoire des snapshots (entraînement seulement ; chaque snapshot reste causal).
     """
-    targets = {target} if isinstance(target, str) else set(target)
-    target_codes = np.array([SPLIT_CODE[t] for t in targets])
-    P = resolve_step(window_s, step_s)
-    specs: list[tuple[int, int, int]] = []
-    for a, b in table.day_bounds:
-        ts = table.ts[a:b]
-        is_target = np.isin(table.split[a:b], target_codes)
-        if not is_target.any():
-            continue
-        steps = np.unique(np.floor(ts[is_target] / P).astype(np.int64))
-        for s in steps:
-            t_end, t_start = (s + 1) * P, s * P
-            pred_lo = a + int(np.searchsorted(ts, t_start, "left"))
-            hi = a + int(np.searchsorted(ts, t_end, "left"))
-            lo = a if not window_s else a + int(np.searchsorted(ts, t_end - window_s, "left"))
-            cursor = pred_lo
-            while cursor < hi:
-                chunk_hi = min(hi, cursor + max(max_edges // 2, 1))
-                lo_chunk = max(lo, chunk_hi - max_edges)
-                if is_target[cursor - a:chunk_hi - a].any():
-                    specs.append((lo_chunk, chunk_hi, cursor))
-                cursor = chunk_hi
-    return specs
-
-
-def make_snapshot(table: EdgeTable, spec: tuple[int, int, int], target: str | tuple[str, ...]) -> Snapshot:
-    """Graphe d'une fenêtre. Le contexte respecte la hiérarchie des splits (guide 5.2) :
-    cible train -> contexte train seulement ; cible val -> train + val ; cible test -> tout.
-    Les poids ne voient ainsi jamais un flux de val/test pendant l'entraînement."""
-    lo, hi, pred_lo = spec
-    targets = {target} if isinstance(target, str) else set(target)
-    codes = np.array([SPLIT_CODE[t] for t in targets])
-    split = table.split[lo:hi]
-    keep = (split >= 0) & (split <= codes.max())
-    rows = np.arange(lo, hi)[keep]
-    endpoints = np.concatenate([table.src[rows], table.dst[rows]])
-    nodes, inverse = np.unique(endpoints, return_inverse=True)
-    m = len(rows)
-    pred = (rows >= pred_lo) & np.isin(table.split[rows], codes)
-    return Snapshot(
-        x=torch.from_numpy(table.x[rows]),
-        edge_index=torch.from_numpy(np.stack([inverse[:m], inverse[m:]]).astype(np.int64)),
-        node_global=torch.from_numpy(nodes),
-        y=torch.from_numpy(table.y_bin[rows].astype(np.int64)),
-        y_multi=torch.from_numpy(table.y_multi[rows].astype(np.int64)),
-        pred_mask=torch.from_numpy(pred),
-        edge_global=torch.from_numpy(rows),
-    )
-
-
-def iter_snapshots(table: EdgeTable, specs, target) -> Iterator[Snapshot]:
-    for spec in specs:
-        yield make_snapshot(table, spec, target)
-
-
-def window_size_report(table: EdgeTable, target: str, windows: list[float], max_edges: int, sample: int = 400, seed: int = 0) -> pd.DataFrame:
-    """Distribution du nombre de flux par fenêtre (guide M2 tâche 7 : à mesurer avant de choisir W)."""
     rng = np.random.default_rng(seed)
-    rows = []
-    for w in windows:
-        specs = snapshot_specs(table, target, w, None, max_edges)
-        if not specs:
+    univ_ids = torch.tensor([SPLIT_IDS[s] for s in UNIVERSE[target_split]])
+    idx_univ = torch.isin(g.split_id, univ_ids).nonzero().squeeze(1)  # déjà trié par ts
+    ts = g.ts[idx_univ].numpy()
+    is_tgt = (g.split_id[idx_univ] == SPLIT_IDS[target_split]).numpy()
+    tgt_pos = np.flatnonzero(is_tgt)
+    if tgt_pos.size == 0:
+        return
+    key = ts[tgt_pos] if step <= 0 else np.floor(ts[tgt_pos] / step)
+    groups = np.split(tgt_pos, np.flatnonzero(np.diff(key)) + 1)
+    order = rng.permutation(len(groups)) if shuffle else range(len(groups))
+    for gi in order:
+        grp = groups[gi]
+        if keep_prob < 1.0 and rng.random() > keep_prob:
             continue
-        pick = rng.choice(len(specs), min(sample, len(specs)), replace=False)
-        sizes = np.array([specs[i][1] - specs[i][0] for i in pick])
-        rows.append({"window_s": w, "step_s": resolve_step(w, None), "snapshots": len(specs), "min": sizes.min(),
-                     "median": float(np.median(sizes)), "p95": float(np.quantile(sizes, 0.95)), "max": sizes.max(),
-                     "capped_share": float((sizes >= max_edges).mean())})
-    return pd.DataFrame(rows)
+        t_min, t_max = ts[grp[0]], ts[grp[-1]]
+        hi = int(np.searchsorted(ts, t_max, side="right"))
+        lo = 0 if window is None else int(np.searchsorted(ts, t_min - window, side="left"))
+        mask = torch.zeros(hi - lo, dtype=torch.bool)
+        mask[torch.from_numpy(grp - lo)] = True
+        yield _subgraph(g, idx_univ[lo:hi], mask)
+
+
+def target_flow_ids(g: Data, snap: Data) -> np.ndarray:
+    """flow_id (chaînes) des flux cibles d'un snapshot, pour écrire les prédictions."""
+    return g.flow_ids[snap.row_id[snap.target_mask].numpy()]
+
+
+def assert_causal(snap: Data, step: float = 0.0) -> None:
+    """Aucune arête du snapshot n'est postérieure aux cibles (à `step` près)."""
+    t, tt = snap.ts, snap.ts[snap.target_mask]
+    assert t.max() <= tt.max() + 1e-9, "arête postérieure aux cibles dans le snapshot"
+    assert tt.max() - tt.min() <= step + 1e-9, "cibles trop étalées pour ce pas"

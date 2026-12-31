@@ -1,0 +1,3809 @@
+{
+ "tag": "mlp_feat_det_v3",
+ "seed": 42,
+ "seuil_fpr1pct_test": 0.1121184229850769,
+ "params": {
+  "tag": "mlp_feat_det_v3",
+  "seed": 42,
+  "classes": [
+   "Bot",
+   "PortScan",
+   "DoS Hulk",
+   "BENIGN"
+  ],
+  "n": 10,
+  "window": 60.0,
+  "step": 15.0,
+  "head": "mlp_feat",
+  "node_mode": "host",
+  "remap_seed": 0,
+  "epochs": 100,
+  "lr": 0.01,
+  "edge_size": 0.005,
+  "edge_ent": 1.0,
+  "feat_size": 1.0,
+  "feat_ent": 0.1,
+  "n_rand": 20,
+  "out": "reports/gnnexplainer_egraphsage_v3.json"
+ },
+ "resume": {
+  "Bot": {
+   "n": 10,
+   "p_base_moy": 0.8166381880640984,
+   "edge_k5": {
+    "baisse_top": 0.046398697700351474,
+    "baisse_alea": 0.002994162421673524,
+    "part_top_mieux_que_alea": 0.5
+   },
+   "edge_k10": {
+    "baisse_top": -0.05644600689411163,
+    "baisse_alea": -0.007687191069126126,
+    "part_top_mieux_que_alea": 0.4
+   },
+   "feat_k3": {
+    "baisse_top": 0.43136129369959236,
+    "baisse_alea": 0.01117192085832358,
+    "part_top_mieux_que_alea": 1.0
+   },
+   "feat_k5": {
+    "baisse_top": 0.7206263636238873,
+    "baisse_alea": 0.03571331074461341,
+    "part_top_mieux_que_alea": 1.0
+   }
+  },
+  "PortScan": {
+   "n": 10,
+   "p_base_moy": 0.9349574685096741,
+   "edge_k5": {
+    "baisse_top": 3.4409761428833005e-05,
+    "baisse_alea": 3.7927925586689336e-05,
+    "part_top_mieux_que_alea": 0.5
+   },
+   "edge_k10": {
+    "baisse_top": 8.121728897094726e-05,
+    "baisse_alea": 7.317036390305231e-05,
+    "part_top_mieux_que_alea": 0.6
+   },
+   "feat_k3": {
+    "baisse_top": 0.05281580090522766,
+    "baisse_alea": 0.003925764262676235,
+    "part_top_mieux_que_alea": 1.0
+   },
+   "feat_k5": {
+    "baisse_top": 0.10045084953308106,
+    "baisse_alea": 0.010125192701816565,
+    "part_top_mieux_que_alea": 1.0
+   }
+  },
+  "DoS Hulk": {
+   "n": 10,
+   "p_base_moy": 0.7712002187967301,
+   "edge_k5": {
+    "baisse_top": 0.00777343213558197,
+    "baisse_alea": -0.0001265209913253851,
+    "part_top_mieux_que_alea": 0.6
+   },
+   "edge_k10": {
+    "baisse_top": 0.01335698664188385,
+    "baisse_alea": -6.024152040480235e-05,
+    "part_top_mieux_que_alea": 0.4
+   },
+   "feat_k3": {
+    "baisse_top": 0.18219922184944154,
+    "baisse_alea": 0.026114735752344125,
+    "part_top_mieux_que_alea": 0.8
+   },
+   "feat_k5": {
+    "baisse_top": 0.3224619649350643,
+    "baisse_alea": 0.004872706234455104,
+    "part_top_mieux_que_alea": 0.8
+   }
+  },
+  "BENIGN": {
+   "n": 10,
+   "p_base_moy": 0.9990698814392089,
+   "edge_k5": {
+    "baisse_top": 0.028333443403244018,
+    "baisse_alea": 1.7499923706032482e-06,
+    "part_top_mieux_que_alea": 0.2
+   },
+   "edge_k10": {
+    "baisse_top": 0.028341001272201537,
+    "baisse_alea": 3.890395164485305e-06,
+    "part_top_mieux_que_alea": 0.2
+   },
+   "feat_k3": {
+    "baisse_top": 1.8769502639770506e-05,
+    "baisse_alea": -9.07915830612116e-05,
+    "part_top_mieux_que_alea": 0.4
+   },
+   "feat_k5": {
+    "baisse_top": 4.072785377502441e-05,
+    "baisse_alea": -9.993553161621315e-05,
+    "part_top_mieux_que_alea": 0.3
+   }
+  }
+ },
+ "flux": [
+  {
+   "flow_id": "Monday_413569",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 1799,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.9999294281005859,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Monday_166138",
+     "poids": 0.562,
+     "label_bin": 0,
+     "dt_s": 10.1,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Monday_165807",
+     "poids": 0.553,
+     "label_bin": 0,
+     "dt_s": 33.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Monday_166498",
+     "poids": 0.55,
+     "label_bin": 0,
+     "dt_s": -7.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Monday_166158",
+     "poids": 0.55,
+     "label_bin": 0,
+     "dt_s": 7.1,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Monday_348314",
+     "poids": 0.549,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ECE Flag Count",
+     "poids": 0.529
+    },
+    {
+     "feature": "Total Length of Fwd Packets",
+     "poids": 0.528
+    },
+    {
+     "feature": "Idle Min",
+     "poids": 0.525
+    },
+    {
+     "feature": "FIN Flag Count",
+     "poids": 0.523
+    },
+    {
+     "feature": "act_data_pkt_fwd",
+     "poids": 0.523
+    }
+   ]
+  },
+  {
+   "flow_id": "Tuesday_260382",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 1485,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.9999901056289673,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Tuesday_372087",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Tuesday_234099",
+     "poids": 0.551,
+     "label_bin": 0,
+     "dt_s": 4.1,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Tuesday_247954",
+     "poids": 0.549,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Tuesday_425450",
+     "poids": 0.548,
+     "label_bin": 0,
+     "dt_s": -0.2,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Tuesday_428669",
+     "poids": 0.547,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Fwd IAT Min",
+     "poids": 0.518
+    },
+    {
+     "feature": "Fwd IAT Mean",
+     "poids": 0.516
+    },
+    {
+     "feature": "Fwd Packet Length Std",
+     "poids": 0.514
+    },
+    {
+     "feature": "Fwd URG Flags",
+     "poids": 0.513
+    },
+    {
+     "feature": "Init_Win_bytes_forward",
+     "poids": 0.512
+    }
+   ]
+  },
+  {
+   "flow_id": "Tuesday_250985",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 6457,
+   "validation": {
+    "p_base": 0.9999915361404419,
+    "p_expl": 0.9984558820724487,
+    "edge_k5": {
+     "p_top": 0.9999915361404419,
+     "p_rand": 0.9999915063381195,
+     "drop_top": 0.0,
+     "drop_rand": 2.9802322387695312e-08
+    },
+    "edge_k10": {
+     "p_top": 0.9999915361404419,
+     "p_rand": 0.9999914109706879,
+     "drop_top": 0.0,
+     "drop_rand": 1.2516975400611585e-07
+    },
+    "feat_k3": {
+     "p_top": 0.9999912977218628,
+     "p_rand": 0.9999918758869171,
+     "drop_top": 2.384185791015625e-07,
+     "drop_rand": -3.3974647517531764e-07
+    },
+    "feat_k5": {
+     "p_top": 0.9999922513961792,
+     "p_rand": 0.9999916851520538,
+     "drop_top": -7.152557373046875e-07,
+     "drop_rand": -1.4901161193847656e-07
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Tuesday_247994",
+     "poids": 0.566,
+     "label_bin": 0,
+     "dt_s": 63.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Tuesday_427133",
+     "poids": 0.559,
+     "label_bin": 0,
+     "dt_s": 3.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Tuesday_415899",
+     "poids": 0.558,
+     "label_bin": 0,
+     "dt_s": 3.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Tuesday_249641",
+     "poids": 0.557,
+     "label_bin": 0,
+     "dt_s": 51.2,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Tuesday_246964",
+     "poids": 0.557,
+     "label_bin": 0,
+     "dt_s": 63.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Fwd IAT Min",
+     "poids": 0.532
+    },
+    {
+     "feature": "Fwd PSH Flags",
+     "poids": 0.532
+    },
+    {
+     "feature": "SYN Flag Count",
+     "poids": 0.531
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.527
+    },
+    {
+     "feature": "Fwd IAT Max",
+     "poids": 0.527
+    }
+   ]
+  },
+  {
+   "flow_id": "Tuesday_270874",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 1623,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.9999903440475464,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Tuesday_267117",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": 2.8,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Tuesday_266589",
+     "poids": 0.552,
+     "label_bin": 0,
+     "dt_s": 59.9,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Tuesday_267745",
+     "poids": 0.549,
+     "label_bin": 0,
+     "dt_s": 1.3,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Tuesday_307525",
+     "poids": 0.549,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Tuesday_266856",
+     "poids": 0.548,
+     "label_bin": 0,
+     "dt_s": 59.6,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Active Min",
+     "poids": 0.556
+    },
+    {
+     "feature": "Packet Length Std",
+     "poids": 0.528
+    },
+    {
+     "feature": "act_data_pkt_fwd",
+     "poids": 0.527
+    },
+    {
+     "feature": "Fwd URG Flags",
+     "poids": 0.527
+    },
+    {
+     "feature": "Flow IAT Std",
+     "poids": 0.522
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_297509",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 2024,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.9999996423721313,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_293740",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": -0.1,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_286257",
+     "poids": 0.553,
+     "label_bin": 1,
+     "dt_s": 0.3,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_289828",
+     "poids": 0.551,
+     "label_bin": 1,
+     "dt_s": -0.6,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_292786",
+     "poids": 0.551,
+     "label_bin": 1,
+     "dt_s": -0.1,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_289704",
+     "poids": 0.55,
+     "label_bin": 1,
+     "dt_s": -0.2,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Init_Win_bytes_backward",
+     "poids": 0.527
+    },
+    {
+     "feature": "CWE Flag Count",
+     "poids": 0.52
+    },
+    {
+     "feature": "URG Flag Count",
+     "poids": 0.52
+    },
+    {
+     "feature": "Fwd PSH Flags",
+     "poids": 0.517
+    },
+    {
+     "feature": "act_data_pkt_fwd",
+     "poids": 0.515
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_325217",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12621,
+   "validation": {
+    "p_base": 0.7781248688697815,
+    "p_expl": 0.8863341212272644,
+    "edge_k5": {
+     "p_top": 0.7536651492118835,
+     "p_rand": 0.7787192016839981,
+     "drop_top": 0.02445971965789795,
+     "drop_rand": -0.0005943328142166138
+    },
+    "edge_k10": {
+     "p_top": 0.7309845089912415,
+     "p_rand": 0.7778533369302749,
+     "drop_top": 0.04714035987854004,
+     "drop_rand": 0.00027153193950657517
+    },
+    "feat_k3": {
+     "p_top": 0.13482099771499634,
+     "p_rand": 0.7019251093268395,
+     "drop_top": 0.6433038711547852,
+     "drop_rand": 0.076199759542942
+    },
+    "feat_k5": {
+     "p_top": 0.09090986847877502,
+     "p_rand": 0.7630359768867493,
+     "drop_top": 0.6872150003910065,
+     "drop_rand": 0.015088891983032204
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_297464",
+     "poids": 0.798,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297514",
+     "poids": 0.768,
+     "label_bin": 1,
+     "dt_s": 19.4,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297437",
+     "poids": 0.763,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297563",
+     "poids": 0.75,
+     "label_bin": 1,
+     "dt_s": 19.4,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_293623",
+     "poids": 0.736,
+     "label_bin": 1,
+     "dt_s": 20.2,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Flow Packets/s",
+     "poids": 0.86
+    },
+    {
+     "feature": "URG Flag Count",
+     "poids": 0.859
+    },
+    {
+     "feature": "Down/Up Ratio",
+     "poids": 0.851
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.851
+    },
+    {
+     "feature": "Fwd Packet Length Max",
+     "poids": 0.848
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_321243",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12621,
+   "validation": {
+    "p_base": 0.7337996959686279,
+    "p_expl": 0.8355377912521362,
+    "edge_k5": {
+     "p_top": 0.721843421459198,
+     "p_rand": 0.734086737036705,
+     "drop_top": 0.011956274509429932,
+     "drop_rand": -0.0002870410680770874
+    },
+    "edge_k10": {
+     "p_top": 0.7229104042053223,
+     "p_rand": 0.7336389780044555,
+     "drop_top": 0.010889291763305664,
+     "drop_rand": 0.00016071796417238549
+    },
+    "feat_k3": {
+     "p_top": 0.6899569630622864,
+     "p_rand": 0.702407494187355,
+     "drop_top": 0.04384273290634155,
+     "drop_rand": 0.03139220178127289
+    },
+    "feat_k5": {
+     "p_top": 0.373534232378006,
+     "p_rand": 0.7239607483148575,
+     "drop_top": 0.36026546359062195,
+     "drop_rand": 0.009838947653770469
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_297464",
+     "poids": 0.795,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297514",
+     "poids": 0.686,
+     "label_bin": 1,
+     "dt_s": 19.4,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297437",
+     "poids": 0.603,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_327818",
+     "poids": 0.585,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297563",
+     "poids": 0.575,
+     "label_bin": 1,
+     "dt_s": 19.4,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "FIN Flag Count",
+     "poids": 0.895
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.89
+    },
+    {
+     "feature": "Fwd IAT Std",
+     "poids": 0.875
+    },
+    {
+     "feature": "Fwd Packet Length Min",
+     "poids": 0.871
+    },
+    {
+     "feature": "Down/Up Ratio",
+     "poids": 0.867
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_316799",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12621,
+   "validation": {
+    "p_base": 0.7796356081962585,
+    "p_expl": 0.8498923778533936,
+    "edge_k5": {
+     "p_top": 0.7796767354011536,
+     "p_rand": 0.7801869124174118,
+     "drop_top": -4.112720489501953e-05,
+     "drop_rand": -0.0005513042211532371
+    },
+    "edge_k10": {
+     "p_top": 0.7804722785949707,
+     "p_rand": 0.77944917678833,
+     "drop_top": -0.0008366703987121582,
+     "drop_rand": 0.0001864314079285112
+    },
+    "feat_k3": {
+     "p_top": 0.7342387437820435,
+     "p_rand": 0.7552516341209412,
+     "drop_top": 0.04539686441421509,
+     "drop_rand": 0.02438397407531734
+    },
+    "feat_k5": {
+     "p_top": 0.39748141169548035,
+     "p_rand": 0.7527338176965713,
+     "drop_top": 0.3821541965007782,
+     "drop_rand": 0.026901790499687217
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_327818",
+     "poids": 0.585,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_329507",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_327570",
+     "poids": 0.565,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_320617",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_295132",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": 19.3,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "FIN Flag Count",
+     "poids": 0.89
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.871
+    },
+    {
+     "feature": "Fwd IAT Std",
+     "poids": 0.868
+    },
+    {
+     "feature": "Flow Duration",
+     "poids": 0.867
+    },
+    {
+     "feature": "Down/Up Ratio",
+     "poids": 0.866
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_325247",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12621,
+   "validation": {
+    "p_base": 0.7806763648986816,
+    "p_expl": 0.84981369972229,
+    "edge_k5": {
+     "p_top": 0.7807173728942871,
+     "p_rand": 0.7805535972118378,
+     "drop_top": -4.100799560546875e-05,
+     "drop_rand": 0.00012276768684382766
+    },
+    "edge_k10": {
+     "p_top": 0.7815102338790894,
+     "p_rand": 0.7808841586112976,
+     "drop_top": -0.0008338689804077148,
+     "drop_rand": -0.0002077937126159224
+    },
+    "feat_k3": {
+     "p_top": 0.7351632118225098,
+     "p_rand": 0.7401929214596749,
+     "drop_top": 0.045513153076171875,
+     "drop_rand": 0.04048344343900678
+    },
+    "feat_k5": {
+     "p_top": 0.65910404920578,
+     "p_rand": 0.7545766130089759,
+     "drop_top": 0.12157231569290161,
+     "drop_rand": 0.026099751889705702
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_327818",
+     "poids": 0.585,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_329507",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_327570",
+     "poids": 0.565,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_320617",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_295132",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": 19.3,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "FIN Flag Count",
+     "poids": 0.889
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.871
+    },
+    {
+     "feature": "Fwd IAT Std",
+     "poids": 0.868
+    },
+    {
+     "feature": "Flow Duration",
+     "poids": 0.867
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.866
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_328962",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12621,
+   "validation": {
+    "p_base": 0.7806975841522217,
+    "p_expl": 0.8498412370681763,
+    "edge_k5": {
+     "p_top": 0.7807384133338928,
+     "p_rand": 0.7808225244283676,
+     "drop_top": -4.082918167114258e-05,
+     "drop_rand": -0.00012494027614595726
+    },
+    "edge_k10": {
+     "p_top": 0.7815313339233398,
+     "p_rand": 0.7806730747222901,
+     "drop_top": -0.0008337497711181641,
+     "drop_rand": 2.4509429931596216e-05
+    },
+    "feat_k3": {
+     "p_top": 0.7351504564285278,
+     "p_rand": 0.7540593817830086,
+     "drop_top": 0.04554712772369385,
+     "drop_rand": 0.026638202369213104
+    },
+    "feat_k5": {
+     "p_top": 0.6590886116027832,
+     "p_rand": 0.7542254939675331,
+     "drop_top": 0.12160897254943848,
+     "drop_rand": 0.026472090184688546
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_327818",
+     "poids": 0.585,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_329507",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_327570",
+     "poids": 0.565,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_320617",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_295132",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": 19.3,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "FIN Flag Count",
+     "poids": 0.888
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.871
+    },
+    {
+     "feature": "Fwd IAT Std",
+     "poids": 0.868
+    },
+    {
+     "feature": "Flow Duration",
+     "poids": 0.867
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.866
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_321838",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12621,
+   "validation": {
+    "p_base": 0.4535037577152252,
+    "p_expl": 0.7550706267356873,
+    "edge_k5": {
+     "p_top": 0.4326106607913971,
+     "p_rand": 0.4534403130412102,
+     "drop_top": 0.020893096923828125,
+     "drop_rand": 6.344467401503406e-05
+    },
+    "edge_k10": {
+     "p_top": 0.41413483023643494,
+     "p_rand": 0.4537266865372658,
+     "drop_top": 0.03936892747879028,
+     "drop_rand": -0.00022292882204055786
+    },
+    "feat_k3": {
+     "p_top": 0.34707850217819214,
+     "p_rand": 0.4078731074929237,
+     "drop_top": 0.10642525553703308,
+     "drop_rand": 0.045630650222301505
+    },
+    "feat_k5": {
+     "p_top": 0.1117367073893547,
+     "p_rand": 0.4800295099616051,
+     "drop_top": 0.3417670503258705,
+     "drop_rand": -0.026525752246379874
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_297464",
+     "poids": 0.85,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297626",
+     "poids": 0.842,
+     "label_bin": 1,
+     "dt_s": 19.1,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297437",
+     "poids": 0.839,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_317117",
+     "poids": 0.836,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297514",
+     "poids": 0.835,
+     "label_bin": 1,
+     "dt_s": 19.4,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.88
+    },
+    {
+     "feature": "URG Flag Count",
+     "poids": 0.865
+    },
+    {
+     "feature": "Flow Duration",
+     "poids": 0.863
+    },
+    {
+     "feature": "Down/Up Ratio",
+     "poids": 0.862
+    },
+    {
+     "feature": "Fwd Packet Length Max",
+     "poids": 0.856
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_326059",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12621,
+   "validation": {
+    "p_base": 0.45329219102859497,
+    "p_expl": 0.7550606727600098,
+    "edge_k5": {
+     "p_top": 0.43240323662757874,
+     "p_rand": 0.4531018629670143,
+     "drop_top": 0.020888954401016235,
+     "drop_rand": 0.00019032806158064686
+    },
+    "edge_k10": {
+     "p_top": 0.4139297902584076,
+     "p_rand": 0.4540777489542961,
+     "drop_top": 0.03936240077018738,
+     "drop_rand": -0.0007855579257011192
+    },
+    "feat_k3": {
+     "p_top": 0.3469066917896271,
+     "p_rand": 0.4790871784090996,
+     "drop_top": 0.1063854992389679,
+     "drop_rand": -0.02579498738050462
+    },
+    "feat_k5": {
+     "p_top": 0.11168061196804047,
+     "p_rand": 0.5089359000325203,
+     "drop_top": 0.3416115790605545,
+     "drop_rand": -0.055643709003925346
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_297464",
+     "poids": 0.85,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297626",
+     "poids": 0.842,
+     "label_bin": 1,
+     "dt_s": 19.1,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297437",
+     "poids": 0.839,
+     "label_bin": 1,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_317117",
+     "poids": 0.836,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_297514",
+     "poids": 0.835,
+     "label_bin": 1,
+     "dt_s": 19.4,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.88
+    },
+    {
+     "feature": "URG Flag Count",
+     "poids": 0.865
+    },
+    {
+     "feature": "Flow Duration",
+     "poids": 0.863
+    },
+    {
+     "feature": "Down/Up Ratio",
+     "poids": 0.862
+    },
+    {
+     "feature": "Fwd Packet Length Max",
+     "poids": 0.856
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_298294",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 14608,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.999846339225769,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 0.9999999701976776,
+     "drop_top": 0.0,
+     "drop_rand": 2.9802322387695312e-08
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 0.9999999642372132,
+     "drop_top": 0.0,
+     "drop_rand": 3.5762786843029915e-08
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_327818",
+     "poids": 0.584,
+     "label_bin": 1,
+     "dt_s": 38.2,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_300777",
+     "poids": 0.569,
+     "label_bin": 1,
+     "dt_s": -3.6,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_295132",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": 57.5,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_329507",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 38.2,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_327570",
+     "poids": 0.564,
+     "label_bin": 1,
+     "dt_s": 38.2,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Bwd IAT Max",
+     "poids": 0.563
+    },
+    {
+     "feature": "Fwd IAT Max",
+     "poids": 0.537
+    },
+    {
+     "feature": "Packet Length Mean",
+     "poids": 0.536
+    },
+    {
+     "feature": "Total Fwd Packets",
+     "poids": 0.535
+    },
+    {
+     "feature": "Fwd URG Flags",
+     "poids": 0.532
+    }
+   ]
+  },
+  {
+   "flow_id": "Wednesday_300875",
+   "classe": "DoS Hulk",
+   "n_aretes_sous_graphe": 12860,
+   "validation": {
+    "p_base": 0.9522721171379089,
+    "p_expl": 0.9741405844688416,
+    "edge_k5": {
+     "p_top": 0.9526128768920898,
+     "p_rand": 0.9523562490940094,
+     "drop_top": -0.0003407597541809082,
+     "drop_rand": -8.413195610046387e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9529589414596558,
+     "p_rand": 0.9523014426231384,
+     "drop_top": -0.0006868243217468262,
+     "drop_rand": -2.9325485229492188e-05
+    },
+    "feat_k3": {
+     "p_top": 0.16669440269470215,
+     "p_rand": 0.9100580334663391,
+     "drop_top": 0.7855777144432068,
+     "drop_rand": 0.04221408367156987
+    },
+    "feat_k5": {
+     "p_top": 0.0838470458984375,
+     "p_rand": 0.9257771015167237,
+     "drop_top": 0.8684250712394714,
+     "drop_rand": 0.02649501562118528
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Wednesday_321001",
+     "poids": 0.585,
+     "label_bin": 1,
+     "dt_s": 57.9,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_325150",
+     "poids": 0.569,
+     "label_bin": 1,
+     "dt_s": 57.9,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_316897",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": 57.9,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_296358",
+     "poids": 0.565,
+     "label_bin": 0,
+     "dt_s": 57.9,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Wednesday_328622",
+     "poids": 0.563,
+     "label_bin": 1,
+     "dt_s": 57.9,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Idle Max",
+     "poids": 0.867
+    },
+    {
+     "feature": "Fwd IAT Max",
+     "poids": 0.838
+    },
+    {
+     "feature": "Down/Up Ratio",
+     "poids": 0.828
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.826
+    },
+    {
+     "feature": "Idle Mean",
+     "poids": 0.824
+    }
+   ]
+  },
+  {
+   "flow_id": "Thursday_348563",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 2663,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.99988853931427,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Thursday_347290",
+     "poids": 0.564,
+     "label_bin": 0,
+     "dt_s": 59.9,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Thursday_346776",
+     "poids": 0.554,
+     "label_bin": 0,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_348391",
+     "poids": 0.552,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Thursday_346934",
+     "poids": 0.552,
+     "label_bin": 0,
+     "dt_s": 59.7,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Thursday_346487",
+     "poids": 0.551,
+     "label_bin": 0,
+     "dt_s": 54.1,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Fwd Packets/s",
+     "poids": 0.556
+    },
+    {
+     "feature": "URG Flag Count",
+     "poids": 0.551
+    },
+    {
+     "feature": "Flow Bytes/s",
+     "poids": 0.542
+    },
+    {
+     "feature": "Bwd Packets/s",
+     "poids": 0.536
+    },
+    {
+     "feature": "Init_Win_bytes_forward",
+     "poids": 0.536
+    }
+   ]
+  },
+  {
+   "flow_id": "Thursday_206141",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 8711,
+   "validation": {
+    "p_base": 0.99277663230896,
+    "p_expl": 0.9832060933113098,
+    "edge_k5": {
+     "p_top": 0.7538818717002869,
+     "p_rand": 0.992770203948021,
+     "drop_top": 0.2388947606086731,
+     "drop_rand": 6.4283609390036744e-06
+    },
+    "edge_k10": {
+     "p_top": 0.7538213133811951,
+     "p_rand": 0.9927390903234482,
+     "drop_top": 0.2389553189277649,
+     "drop_rand": 3.754198551175758e-05
+    },
+    "feat_k3": {
+     "p_top": 0.9927229285240173,
+     "p_rand": 0.9936338424682617,
+     "drop_top": 5.370378494262695e-05,
+     "drop_rand": -0.0008572101593017356
+    },
+    "feat_k5": {
+     "p_top": 0.9925496578216553,
+     "p_rand": 0.9935978502035141,
+     "drop_top": 0.0002269744873046875,
+     "drop_rand": -0.0008212178945541382
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Thursday_206759",
+     "poids": 0.871,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_206760",
+     "poids": 0.866,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_206761",
+     "poids": 0.862,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_201968",
+     "poids": 0.566,
+     "label_bin": 0,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_204480",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Bwd IAT Min",
+     "poids": 0.559
+    },
+    {
+     "feature": "Active Min",
+     "poids": 0.52
+    },
+    {
+     "feature": "Idle Max",
+     "poids": 0.518
+    },
+    {
+     "feature": "Total Length of Fwd Packets",
+     "poids": 0.518
+    },
+    {
+     "feature": "Subflow Bwd Bytes",
+     "poids": 0.517
+    }
+   ]
+  },
+  {
+   "flow_id": "Thursday_206740",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 8711,
+   "validation": {
+    "p_base": 0.9979308843612671,
+    "p_expl": 0.9890924692153931,
+    "edge_k5": {
+     "p_top": 0.9534912109375,
+     "p_rand": 0.9979198426008224,
+     "drop_top": 0.04443967342376709,
+     "drop_rand": 1.1041760444641113e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9534761905670166,
+     "p_rand": 0.9979296654462815,
+     "drop_top": 0.04445469379425049,
+     "drop_rand": 1.2189149856123294e-06
+    },
+    "feat_k3": {
+     "p_top": 0.9977974891662598,
+     "p_rand": 0.9979812800884247,
+     "drop_top": 0.00013339519500732422,
+     "drop_rand": -5.0395727157592773e-05
+    },
+    "feat_k5": {
+     "p_top": 0.9977501034736633,
+     "p_rand": 0.9981090098619461,
+     "drop_top": 0.00018078088760375977,
+     "drop_rand": -0.0001781255006789717
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Thursday_206759",
+     "poids": 0.89,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_206760",
+     "poids": 0.885,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_206761",
+     "poids": 0.882,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_201968",
+     "poids": 0.566,
+     "label_bin": 0,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Thursday_204480",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Bwd IAT Min",
+     "poids": 0.559
+    },
+    {
+     "feature": "Active Min",
+     "poids": 0.52
+    },
+    {
+     "feature": "Idle Max",
+     "poids": 0.519
+    },
+    {
+     "feature": "Total Length of Fwd Packets",
+     "poids": 0.519
+    },
+    {
+     "feature": "Subflow Bwd Bytes",
+     "poids": 0.517
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_659323",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 804,
+   "validation": {
+    "p_base": 0.9876469373703003,
+    "p_expl": 0.9764109253883362,
+    "edge_k5": {
+     "p_top": 0.9935199618339539,
+     "p_rand": 0.987937206029892,
+     "drop_top": -0.0058730244636535645,
+     "drop_rand": -0.000290268659591697
+    },
+    "edge_k10": {
+     "p_top": 0.9965952038764954,
+     "p_rand": 0.9882173985242844,
+     "drop_top": -0.008948266506195068,
+     "drop_rand": -0.0005704611539840698
+    },
+    "feat_k3": {
+     "p_top": 0.01422878447920084,
+     "p_rand": 0.9406362980604172,
+     "drop_top": 0.9734181528910995,
+     "drop_rand": 0.04701063930988314
+    },
+    "feat_k5": {
+     "p_top": 0.008201489225029945,
+     "p_rand": 0.8786131609231234,
+     "drop_top": 0.9794454481452703,
+     "drop_rand": 0.10903377644717693
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_659147",
+     "poids": 0.544,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_659317",
+     "poids": 0.543,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_659502",
+     "poids": 0.54,
+     "label_bin": 0,
+     "dt_s": 0.9,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_659577",
+     "poids": 0.54,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_659239",
+     "poids": 0.537,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.872
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.84
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.834
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.834
+    },
+    {
+     "feature": "Average Packet Size",
+     "poids": 0.813
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_660164",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 515,
+   "validation": {
+    "p_base": 0.9613972306251526,
+    "p_expl": 0.9571628570556641,
+    "edge_k5": {
+     "p_top": 0.7294722199440002,
+     "p_rand": 0.9625179797410965,
+     "drop_top": 0.23192501068115234,
+     "drop_rand": -0.001120749115943953
+    },
+    "edge_k10": {
+     "p_top": 0.8584485650062561,
+     "p_rand": 0.9610119938850403,
+     "drop_top": 0.10294866561889648,
+     "drop_rand": 0.0003852367401122603
+    },
+    "feat_k3": {
+     "p_top": 0.6404957175254822,
+     "p_rand": 0.9569015562534332,
+     "drop_top": 0.3209015130996704,
+     "drop_rand": 0.0044956743717193826
+    },
+    "feat_k5": {
+     "p_top": 0.1652272492647171,
+     "p_rand": 0.9419488340616227,
+     "drop_top": 0.7961699813604355,
+     "drop_rand": 0.019448396563529924
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_659479",
+     "poids": 0.863,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_659723",
+     "poids": 0.848,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_659275",
+     "poids": 0.828,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_659299",
+     "poids": 0.56,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_659317",
+     "poids": 0.537,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.857
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.85
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.848
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.841
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.826
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_688221",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 305,
+   "validation": {
+    "p_base": 0.9829972982406616,
+    "p_expl": 0.9736788272857666,
+    "edge_k5": {
+     "p_top": 0.9451690912246704,
+     "p_rand": 0.9837683826684952,
+     "drop_top": 0.03782820701599121,
+     "drop_rand": -0.0007710844278335793
+    },
+    "edge_k10": {
+     "p_top": 0.9892265796661377,
+     "p_rand": 0.9836954921483994,
+     "drop_top": -0.006229281425476074,
+     "drop_rand": -0.0006981939077377319
+    },
+    "feat_k3": {
+     "p_top": 0.3111567497253418,
+     "p_rand": 0.9755350559949875,
+     "drop_top": 0.6718405485153198,
+     "drop_rand": 0.0074622422456741555
+    },
+    "feat_k5": {
+     "p_top": 0.015434503555297852,
+     "p_rand": 0.9671819925308227,
+     "drop_top": 0.9675627946853638,
+     "drop_rand": 0.01581530570983891
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_685120",
+     "poids": 0.84,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_685115",
+     "poids": 0.553,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_685235",
+     "poids": 0.543,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_688225",
+     "poids": 0.536,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_685109",
+     "poids": 0.529,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.837
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.834
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.825
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.821
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.756
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_696610",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 461,
+   "validation": {
+    "p_base": 0.21213087439537048,
+    "p_expl": 0.6393640041351318,
+    "edge_k5": {
+     "p_top": 0.012045429088175297,
+     "p_rand": 0.19658102784305811,
+     "drop_top": 0.2000854453071952,
+     "drop_rand": 0.015549846552312369
+    },
+    "edge_k10": {
+     "p_top": 0.8644577264785767,
+     "p_rand": 0.2131359599530697,
+     "drop_top": -0.6523268520832062,
+     "drop_rand": -0.001005085557699209
+    },
+    "feat_k3": {
+     "p_top": 0.15449905395507812,
+     "p_rand": 0.21076179668307304,
+     "drop_top": 0.05763182044029236,
+     "drop_rand": 0.0013690777122974396
+    },
+    "feat_k5": {
+     "p_top": 0.10294323414564133,
+     "p_rand": 0.19064268171787263,
+     "drop_top": 0.10918764024972916,
+     "drop_rand": 0.021488192677497853
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_696452",
+     "poids": 0.856,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_696486",
+     "poids": 0.855,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_696455",
+     "poids": 0.851,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_696457",
+     "poids": 0.835,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_696514",
+     "poids": 0.586,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Init_Win_bytes_backward",
+     "poids": 0.873
+    },
+    {
+     "feature": "Packet Length Std",
+     "poids": 0.866
+    },
+    {
+     "feature": "Bwd Packet Length Max",
+     "poids": 0.863
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.858
+    },
+    {
+     "feature": "Packet Length Mean",
+     "poids": 0.858
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_699553",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 91,
+   "validation": {
+    "p_base": 0.12919385731220245,
+    "p_expl": 0.534225344657898,
+    "edge_k5": {
+     "p_top": 0.12919385731220245,
+     "p_rand": 0.16169403716921807,
+     "drop_top": 0.0,
+     "drop_rand": -0.032500179857015615
+    },
+    "edge_k10": {
+     "p_top": 0.12919385731220245,
+     "p_rand": 0.22307165935635567,
+     "drop_top": 0.0,
+     "drop_rand": -0.09387780204415322
+    },
+    "feat_k3": {
+     "p_top": 0.09354368597269058,
+     "p_rand": 0.12203092686831951,
+     "drop_top": 0.03565017133951187,
+     "drop_rand": 0.007162930443882942
+    },
+    "feat_k5": {
+     "p_top": 0.06049984320998192,
+     "p_rand": 0.11434727143496275,
+     "drop_top": 0.06869401410222054,
+     "drop_rand": 0.014846585877239707
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_699444",
+     "poids": 0.905,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_699479",
+     "poids": 0.904,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_699461",
+     "poids": 0.902,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_699543",
+     "poids": 0.901,
+     "label_bin": 0,
+     "dt_s": 0.8,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_699565",
+     "poids": 0.901,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.897
+    },
+    {
+     "feature": "Packet Length Std",
+     "poids": 0.876
+    },
+    {
+     "feature": "Bwd Packet Length Mean",
+     "poids": 0.868
+    },
+    {
+     "feature": "Idle Min",
+     "poids": 0.868
+    },
+    {
+     "feature": "Packet Length Mean",
+     "poids": 0.867
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_700906",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 52,
+   "validation": {
+    "p_base": 0.9831902980804443,
+    "p_expl": 0.979805052280426,
+    "edge_k5": {
+     "p_top": 0.9831689596176147,
+     "p_rand": 0.9747084975242615,
+     "drop_top": 2.1338462829589844e-05,
+     "drop_rand": 0.008481800556182861
+    },
+    "edge_k10": {
+     "p_top": 0.9830946326255798,
+     "p_rand": 0.988030606508255,
+     "drop_top": 9.566545486450195e-05,
+     "drop_rand": -0.004840308427810691
+    },
+    "feat_k3": {
+     "p_top": 0.32299500703811646,
+     "p_rand": 0.9785292565822601,
+     "drop_top": 0.6601952910423279,
+     "drop_rand": 0.0046610414981842485
+    },
+    "feat_k5": {
+     "p_top": 0.016898665577173233,
+     "p_rand": 0.9665262460708618,
+     "drop_top": 0.9662916325032711,
+     "drop_rand": 0.016664052009582542
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_700867",
+     "poids": 0.9,
+     "label_bin": 0,
+     "dt_s": 0.8,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_700873",
+     "poids": 0.9,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_700865",
+     "poids": 0.899,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_700552",
+     "poids": 0.899,
+     "label_bin": 0,
+     "dt_s": 3.8,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_700544",
+     "poids": 0.899,
+     "label_bin": 0,
+     "dt_s": 45.8,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.836
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.83
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.826
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.815
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.651
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_701075",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 41,
+   "validation": {
+    "p_base": 0.9619845151901245,
+    "p_expl": 0.9602473974227905,
+    "edge_k5": {
+     "p_top": 0.9619845151901245,
+     "p_rand": 0.9407614350318909,
+     "drop_top": 0.0,
+     "drop_rand": 0.021223080158233598
+    },
+    "edge_k10": {
+     "p_top": 0.9619845151901245,
+     "p_rand": 0.9493077605962753,
+     "drop_top": 0.0,
+     "drop_rand": 0.012676754593849204
+    },
+    "feat_k3": {
+     "p_top": 0.8806957006454468,
+     "p_rand": 0.9552599608898162,
+     "drop_top": 0.08128881454467773,
+     "drop_rand": 0.006724554300308272
+    },
+    "feat_k5": {
+     "p_top": 0.03252803534269333,
+     "p_rand": 0.8622186861932277,
+     "drop_top": 0.9294564798474312,
+     "drop_rand": 0.09976582899689679
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_701129",
+     "poids": 0.903,
+     "label_bin": 0,
+     "dt_s": 0.9,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701106",
+     "poids": 0.898,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701081",
+     "poids": 0.898,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701095",
+     "poids": 0.898,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701110",
+     "poids": 0.898,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.841
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.836
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.824
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.822
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.821
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_701944",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 91,
+   "validation": {
+    "p_base": 0.9818062782287598,
+    "p_expl": 0.9751701951026917,
+    "edge_k5": {
+     "p_top": 0.9818062782287598,
+     "p_rand": 0.9780979216098785,
+     "drop_top": 0.0,
+     "drop_rand": 0.003708356618881248
+    },
+    "edge_k10": {
+     "p_top": 0.9818062782287598,
+     "p_rand": 0.9696653395891189,
+     "drop_top": 0.0,
+     "drop_rand": 0.01214093863964083
+    },
+    "feat_k3": {
+     "p_top": 0.8674556016921997,
+     "p_rand": 0.9768898576498032,
+     "drop_top": 0.11435067653656006,
+     "drop_rand": 0.004916420578956582
+    },
+    "feat_k5": {
+     "p_top": 0.5244413614273071,
+     "p_rand": 0.9752625644207,
+     "drop_top": 0.45736491680145264,
+     "drop_rand": 0.006543713808059737
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_701943",
+     "poids": 0.905,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701940",
+     "poids": 0.904,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701945",
+     "poids": 0.902,
+     "label_bin": 0,
+     "dt_s": 1.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701540",
+     "poids": 0.901,
+     "label_bin": 0,
+     "dt_s": 55.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_701741",
+     "poids": 0.901,
+     "label_bin": 0,
+     "dt_s": 55.5,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.83
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.793
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.748
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.653
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.597
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_702440",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 105,
+   "validation": {
+    "p_base": 0.9830406308174133,
+    "p_expl": 0.9725618958473206,
+    "edge_k5": {
+     "p_top": 0.9830406308174133,
+     "p_rand": 0.9650136530399323,
+     "drop_top": 0.0,
+     "drop_rand": 0.01802697777748108
+    },
+    "edge_k10": {
+     "p_top": 0.9830406308174133,
+     "p_rand": 0.9792629301548004,
+     "drop_top": 0.0,
+     "drop_rand": 0.0037777006626129594
+    },
+    "feat_k3": {
+     "p_top": 0.38636770844459534,
+     "p_rand": 0.9800180971622467,
+     "drop_top": 0.596672922372818,
+     "drop_rand": 0.0030225336551665816
+    },
+    "feat_k5": {
+     "p_top": 0.028270719572901726,
+     "p_rand": 0.9733453333377838,
+     "drop_top": 0.9547699112445116,
+     "drop_rand": 0.009695297479629494
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_702160",
+     "poids": 0.906,
+     "label_bin": 0,
+     "dt_s": 12.5,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702315",
+     "poids": 0.905,
+     "label_bin": 0,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702336",
+     "poids": 0.904,
+     "label_bin": 0,
+     "dt_s": 59.9,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702215",
+     "poids": 0.903,
+     "label_bin": 0,
+     "dt_s": 14.2,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702221",
+     "poids": 0.902,
+     "label_bin": 0,
+     "dt_s": 46.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.862
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.86
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.836
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.819
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.709
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_702415",
+   "classe": "Bot",
+   "n_aretes_sous_graphe": 105,
+   "validation": {
+    "p_base": 0.9829939603805542,
+    "p_expl": 0.9763314723968506,
+    "edge_k5": {
+     "p_top": 0.9829939603805542,
+     "p_rand": 0.9853601157665253,
+     "drop_top": 0.0,
+     "drop_rand": -0.0023661553859710693
+    },
+    "edge_k10": {
+     "p_top": 0.9829939603805542,
+     "p_rand": 0.9878546506166458,
+     "drop_top": 0.0,
+     "drop_rand": -0.0048606902360915916
+    },
+    "feat_k3": {
+     "p_top": 0.18133093416690826,
+     "p_rand": 0.9580998659133911,
+     "drop_top": 0.8016630262136459,
+     "drop_rand": 0.024894094467163064
+    },
+    "feat_k5": {
+     "p_top": 0.005673143081367016,
+     "p_rand": 0.9391620025038719,
+     "drop_top": 0.9773208172991872,
+     "drop_rand": 0.04383195787668226
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_702160",
+     "poids": 0.906,
+     "label_bin": 0,
+     "dt_s": 12.5,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702315",
+     "poids": 0.905,
+     "label_bin": 0,
+     "dt_s": 19.5,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702336",
+     "poids": 0.904,
+     "label_bin": 0,
+     "dt_s": 59.9,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702215",
+     "poids": 0.903,
+     "label_bin": 0,
+     "dt_s": 14.3,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_702221",
+     "poids": 0.902,
+     "label_bin": 0,
+     "dt_s": 46.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.86
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.856
+    },
+    {
+     "feature": "Average Packet Size",
+     "poids": 0.829
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.822
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.82
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_471065",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 6490,
+   "validation": {
+    "p_base": 0.9142439365386963,
+    "p_expl": 0.8516464233398438,
+    "edge_k5": {
+     "p_top": 0.9141679406166077,
+     "p_rand": 0.9141833931207657,
+     "drop_top": 7.599592208862305e-05,
+     "drop_rand": 6.054341793060303e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9140691161155701,
+     "p_rand": 0.9140744686126709,
+     "drop_top": 0.0001748204231262207,
+     "drop_rand": 0.00016946792602534622
+    },
+    "feat_k3": {
+     "p_top": 0.8730596899986267,
+     "p_rand": 0.9101184904575348,
+     "drop_top": 0.04118424654006958,
+     "drop_rand": 0.004125446081161499
+    },
+    "feat_k5": {
+     "p_top": 0.8272532224655151,
+     "p_rand": 0.8977606117725372,
+     "drop_top": 0.08699071407318115,
+     "drop_rand": 0.016483324766159102
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_467160",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_468902",
+     "poids": 0.559,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_472017",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_471235",
+     "poids": 0.557,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_465208",
+     "poids": 0.557,
+     "label_bin": 0,
+     "dt_s": 56.9,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Fwd Packet Length Std",
+     "poids": 0.917
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.894
+    },
+    {
+     "feature": "Fwd Packet Length Max",
+     "poids": 0.888
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.876
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.873
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_473027",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 9529,
+   "validation": {
+    "p_base": 0.9198166131973267,
+    "p_expl": 0.8542166352272034,
+    "edge_k5": {
+     "p_top": 0.9197625517845154,
+     "p_rand": 0.9197629451751709,
+     "drop_top": 5.40614128112793e-05,
+     "drop_rand": 5.366802215578392e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9197208881378174,
+     "p_rand": 0.9197446525096893,
+     "drop_top": 9.572505950927734e-05,
+     "drop_rand": 7.196068763737351e-05
+    },
+    "feat_k3": {
+     "p_top": 0.8769269585609436,
+     "p_rand": 0.9153657138347626,
+     "drop_top": 0.04288965463638306,
+     "drop_rand": 0.0044508993625640425
+    },
+    "feat_k5": {
+     "p_top": 0.8262937664985657,
+     "p_rand": 0.9106030613183975,
+     "drop_top": 0.09352284669876099,
+     "drop_rand": 0.009213551878929138
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_474363",
+     "poids": 0.584,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_472752",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_474546",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_477191",
+     "poids": 0.564,
+     "label_bin": 0,
+     "dt_s": -0.2,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_475535",
+     "poids": 0.562,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Fwd Packet Length Max",
+     "poids": 0.888
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.884
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.88
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.879
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.876
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_474035",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 9529,
+   "validation": {
+    "p_base": 0.9200922250747681,
+    "p_expl": 0.8576338887214661,
+    "edge_k5": {
+     "p_top": 0.9200301766395569,
+     "p_rand": 0.9200576543807983,
+     "drop_top": 6.204843521118164e-05,
+     "drop_rand": 3.457069396972656e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9199721813201904,
+     "p_rand": 0.9200414776802063,
+     "drop_top": 0.00012004375457763672,
+     "drop_rand": 5.074739456178978e-05
+    },
+    "feat_k3": {
+     "p_top": 0.8948096036911011,
+     "p_rand": 0.9207029432058335,
+     "drop_top": 0.025282621383666992,
+     "drop_rand": -0.0006107181310653909
+    },
+    "feat_k5": {
+     "p_top": 0.8324947953224182,
+     "p_rand": 0.9100851118564606,
+     "drop_top": 0.08759742975234985,
+     "drop_rand": 0.010007113218307495
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_474363",
+     "poids": 0.584,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_472752",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_474546",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_477191",
+     "poids": 0.564,
+     "label_bin": 0,
+     "dt_s": -0.2,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_475535",
+     "poids": 0.562,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Fwd Packet Length Max",
+     "poids": 0.885
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.884
+    },
+    {
+     "feature": "Fwd Packet Length Std",
+     "poids": 0.879
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.879
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.878
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_477769",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 8538,
+   "validation": {
+    "p_base": 0.9931540489196777,
+    "p_expl": 0.9735158681869507,
+    "edge_k5": {
+     "p_top": 0.9931609630584717,
+     "p_rand": 0.9931537240743638,
+     "drop_top": -6.9141387939453125e-06,
+     "drop_rand": 3.2484531398147e-07
+    },
+    "edge_k10": {
+     "p_top": 0.9931613206863403,
+     "p_rand": 0.9931549489498138,
+     "drop_top": -7.271766662597656e-06,
+     "drop_rand": -9.00030136086194e-07
+    },
+    "feat_k3": {
+     "p_top": 0.8358262777328491,
+     "p_rand": 0.9915281713008881,
+     "drop_top": 0.1573277711868286,
+     "drop_rand": 0.0016258776187896284
+    },
+    "feat_k5": {
+     "p_top": 0.8041176795959473,
+     "p_rand": 0.9823804497718811,
+     "drop_top": 0.18903636932373047,
+     "drop_rand": 0.01077359914779663
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_476031",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_480463",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_479650",
+     "poids": 0.559,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_478244",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_478807",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Bwd Packets/s",
+     "poids": 0.869
+    },
+    {
+     "feature": "Flow Packets/s",
+     "poids": 0.845
+    },
+    {
+     "feature": "Total Length of Bwd Packets",
+     "poids": 0.541
+    },
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.539
+    },
+    {
+     "feature": "Packet Length Std",
+     "poids": 0.533
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_478464",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 8538,
+   "validation": {
+    "p_base": 0.939605712890625,
+    "p_expl": 0.8747095465660095,
+    "edge_k5": {
+     "p_top": 0.9396293759346008,
+     "p_rand": 0.9396048277616501,
+     "drop_top": -2.3663043975830078e-05,
+     "drop_rand": 8.851289748923463e-07
+    },
+    "edge_k10": {
+     "p_top": 0.9395673871040344,
+     "p_rand": 0.9395942777395249,
+     "drop_top": 3.832578659057617e-05,
+     "drop_rand": 1.1435151100136487e-05
+    },
+    "feat_k3": {
+     "p_top": 0.8977785110473633,
+     "p_rand": 0.9351846784353256,
+     "drop_top": 0.04182720184326172,
+     "drop_rand": 0.0044210344552994
+    },
+    "feat_k5": {
+     "p_top": 0.8522547483444214,
+     "p_rand": 0.9278183251619339,
+     "drop_top": 0.08735096454620361,
+     "drop_rand": 0.011787387728691145
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_476031",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_480463",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_479650",
+     "poids": 0.559,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_478244",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_478807",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.907
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.893
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.888
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.88
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.862
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_479268",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 8538,
+   "validation": {
+    "p_base": 0.9406070113182068,
+    "p_expl": 0.8763551115989685,
+    "edge_k5": {
+     "p_top": 0.9406305551528931,
+     "p_rand": 0.9405547380447388,
+     "drop_top": -2.3543834686279297e-05,
+     "drop_rand": 5.227327346801758e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9405695796012878,
+     "p_rand": 0.9405261516571045,
+     "drop_top": 3.743171691894531e-05,
+     "drop_rand": 8.085966110227272e-05
+    },
+    "feat_k3": {
+     "p_top": 0.8991848826408386,
+     "p_rand": 0.9361451357603073,
+     "drop_top": 0.041422128677368164,
+     "drop_rand": 0.004461875557899453
+    },
+    "feat_k5": {
+     "p_top": 0.8550565838813782,
+     "p_rand": 0.9318683236837387,
+     "drop_top": 0.08555042743682861,
+     "drop_rand": 0.008738687634468056
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_476031",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_480463",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_479650",
+     "poids": 0.559,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_478244",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_478807",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.906
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.895
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.887
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.88
+    },
+    {
+     "feature": "Bwd Packet Length Min",
+     "poids": 0.862
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_481817",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 7931,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.9998732805252075,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 0.9999999940395355,
+     "drop_top": 0.0,
+     "drop_rand": 5.960464455334602e-09
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 0.9999999880790711,
+     "drop_top": 0.0,
+     "drop_rand": 1.1920928910669204e-08
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_473260",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 60.8,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_481486",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": 0.8,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_479754",
+     "poids": 0.559,
+     "label_bin": 1,
+     "dt_s": 0.8,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_478331",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": 0.8,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_480890",
+     "poids": 0.558,
+     "label_bin": 0,
+     "dt_s": 0.8,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.555
+    },
+    {
+     "feature": "Idle Mean",
+     "poids": 0.53
+    },
+    {
+     "feature": "Bwd IAT Std",
+     "poids": 0.53
+    },
+    {
+     "feature": "Total Length of Bwd Packets",
+     "poids": 0.529
+    },
+    {
+     "feature": "Flow IAT Mean",
+     "poids": 0.523
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_490544",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 842,
+   "validation": {
+    "p_base": 1.0,
+    "p_expl": 0.9999902248382568,
+    "edge_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k3": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "feat_k5": {
+     "p_top": 1.0,
+     "p_rand": 1.0,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_491114",
+     "poids": 0.545,
+     "label_bin": 0,
+     "dt_s": 5.2,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_490892",
+     "poids": 0.541,
+     "label_bin": 0,
+     "dt_s": 5.1,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_490663",
+     "poids": 0.54,
+     "label_bin": 0,
+     "dt_s": 5.2,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_491079",
+     "poids": 0.538,
+     "label_bin": 0,
+     "dt_s": 5.2,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_491137",
+     "poids": 0.536,
+     "label_bin": 0,
+     "dt_s": 5.2,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Protocol",
+     "poids": 0.53
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.528
+    },
+    {
+     "feature": "Active Mean",
+     "poids": 0.525
+    },
+    {
+     "feature": "Fwd IAT Std",
+     "poids": 0.516
+    },
+    {
+     "feature": "Fwd IAT Total",
+     "poids": 0.516
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_492708",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 7222,
+   "validation": {
+    "p_base": 0.9306918978691101,
+    "p_expl": 0.8650454878807068,
+    "edge_k5": {
+     "p_top": 0.9306528568267822,
+     "p_rand": 0.930649745464325,
+     "drop_top": 3.904104232788086e-05,
+     "drop_rand": 4.215240478511184e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9305923581123352,
+     "p_rand": 0.9305718809366226,
+     "drop_top": 9.953975677490234e-05,
+     "drop_rand": 0.0001200169324875322
+    },
+    "feat_k3": {
+     "p_top": 0.8878801465034485,
+     "p_rand": 0.9267232179641723,
+     "drop_top": 0.04281175136566162,
+     "drop_rand": 0.003968679904937766
+    },
+    "feat_k5": {
+     "p_top": 0.8383871912956238,
+     "p_rand": 0.9169461876153946,
+     "drop_top": 0.09230470657348633,
+     "drop_rand": 0.013745710253715515
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_496788",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493713",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_494687",
+     "poids": 0.559,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493012",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493489",
+     "poids": 0.557,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.889
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.881
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.878
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.875
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.87
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_494748",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 7222,
+   "validation": {
+    "p_base": 0.9313346743583679,
+    "p_expl": 0.8669934272766113,
+    "edge_k5": {
+     "p_top": 0.9312890768051147,
+     "p_rand": 0.9312562674283982,
+     "drop_top": 4.559755325317383e-05,
+     "drop_rand": 7.840692996974319e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9312195181846619,
+     "p_rand": 0.9311881303787232,
+     "drop_top": 0.00011515617370605469,
+     "drop_rand": 0.00014654397964475319
+    },
+    "feat_k3": {
+     "p_top": 0.8888381123542786,
+     "p_rand": 0.9246115684509277,
+     "drop_top": 0.042496562004089355,
+     "drop_rand": 0.0067231059074401855
+    },
+    "feat_k5": {
+     "p_top": 0.8380830883979797,
+     "p_rand": 0.9277109295129776,
+     "drop_top": 0.09325158596038818,
+     "drop_rand": 0.0036237448453902976
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_496788",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493713",
+     "poids": 0.561,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": false
+    },
+    {
+     "flow_id": "Friday_494687",
+     "poids": 0.559,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493012",
+     "poids": 0.558,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493489",
+     "poids": 0.557,
+     "label_bin": 0,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.889
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.878
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.877
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.875
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.869
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_499474",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 11574,
+   "validation": {
+    "p_base": 0.9293680787086487,
+    "p_expl": 0.8579999208450317,
+    "edge_k5": {
+     "p_top": 0.929311215877533,
+     "p_rand": 0.9293394833803177,
+     "drop_top": 5.6862831115722656e-05,
+     "drop_rand": 2.8595328330993652e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9293051362037659,
+     "p_rand": 0.9293100595474243,
+     "drop_top": 6.29425048828125e-05,
+     "drop_rand": 5.801916122438744e-05
+    },
+    "feat_k3": {
+     "p_top": 0.8831496238708496,
+     "p_rand": 0.9248097538948059,
+     "drop_top": 0.04621845483779907,
+     "drop_rand": 0.0045583248138427734
+    },
+    "feat_k5": {
+     "p_top": 0.8358571529388428,
+     "p_rand": 0.9222363889217376,
+     "drop_top": 0.09351092576980591,
+     "drop_rand": 0.007131689786911033
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_503881",
+     "poids": 0.584,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493072",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_504299",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_503032",
+     "poids": 0.564,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_502864",
+     "poids": 0.562,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.896
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.892
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.885
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.879
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.876
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_500716",
+   "classe": "PortScan",
+   "n_aretes_sous_graphe": 11574,
+   "validation": {
+    "p_base": 0.9306604862213135,
+    "p_expl": 0.8624393939971924,
+    "edge_k5": {
+     "p_top": 0.930595874786377,
+     "p_rand": 0.9306326270103454,
+     "drop_top": 6.461143493652344e-05,
+     "drop_rand": 2.7859210968039783e-05
+    },
+    "edge_k10": {
+     "p_top": 0.9305850267410278,
+     "p_rand": 0.9306369334459305,
+     "drop_top": 7.545948028564453e-05,
+     "drop_rand": 2.355277538301781e-05
+    },
+    "feat_k3": {
+     "p_top": 0.883962869644165,
+     "p_rand": 0.9251273691654205,
+     "drop_top": 0.04669761657714844,
+     "drop_rand": 0.005533117055892989
+    },
+    "feat_k5": {
+     "p_top": 0.835267961025238,
+     "p_rand": 0.9209133684635162,
+     "drop_top": 0.09539252519607544,
+     "drop_rand": 0.009747117757797241
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_503881",
+     "poids": 0.584,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_493072",
+     "poids": 0.567,
+     "label_bin": 1,
+     "dt_s": 60.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_504299",
+     "poids": 0.566,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_503032",
+     "poids": 0.564,
+     "label_bin": 1,
+     "dt_s": -0.0,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_502864",
+     "poids": 0.562,
+     "label_bin": 1,
+     "dt_s": 0.0,
+     "touche_src_ou_dst": true
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "ACK Flag Count",
+     "poids": 0.899
+    },
+    {
+     "feature": "Flow IAT Max",
+     "poids": 0.89
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.885
+    },
+    {
+     "feature": "PSH Flag Count",
+     "poids": 0.879
+    },
+    {
+     "feature": "Min Packet Length",
+     "poids": 0.877
+    }
+   ]
+  },
+  {
+   "flow_id": "Friday_206757",
+   "classe": "BENIGN",
+   "n_aretes_sous_graphe": 1729,
+   "validation": {
+    "p_base": 0.9999997615814209,
+    "p_expl": 0.9997876286506653,
+    "edge_k5": {
+     "p_top": 0.9999997615814209,
+     "p_rand": 0.9999997615814209,
+     "drop_top": 0.0,
+     "drop_rand": 0.0
+    },
+    "edge_k10": {
+     "p_top": 0.9999997615814209,
+     "p_rand": 0.9999997437000274,
+     "drop_top": 0.0,
+     "drop_rand": 1.788139347702611e-08
+    },
+    "feat_k3": {
+     "p_top": 0.9999994039535522,
+     "p_rand": 0.999999737739563,
+     "drop_top": 3.5762786865234375e-07,
+     "drop_rand": 2.384185793236071e-08
+    },
+    "feat_k5": {
+     "p_top": 0.9999995231628418,
+     "p_rand": 0.9999996364116669,
+     "drop_top": 2.384185791015625e-07,
+     "drop_rand": 1.2516975400611585e-07
+    }
+   },
+   "top_aretes": [
+    {
+     "flow_id": "Friday_205794",
+     "poids": 0.562,
+     "label_bin": 0,
+     "dt_s": 2.3,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_206333",
+     "poids": 0.552,
+     "label_bin": 0,
+     "dt_s": 2.4,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_205937",
+     "poids": 0.55,
+     "label_bin": 0,
+     "dt_s": 2.3,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_206378",
+     "poids": 0.549,
+     "label_bin": 0,
+     "dt_s": 1.9,
+     "touche_src_ou_dst": true
+    },
+    {
+     "flow_id": "Friday_207141",
+     "poids": 0.548,
+     "label_bin": 0,
+     "dt_s": 2.4,
+     "touche_src_ou_dst": false
+    }
+   ],
+   "top_features": [
+    {
+     "feature": "Fwd Packet Length Max",
+     "poids": 0.551
+    },
+    {
+     "feature": "Bwd Packets/s",
+     "poids": 0.532
+    },
+    {
+     "feature": "Init_Win_bytes_backward",
+     "poids": 0.528
+    },
+    {
+     "feature": "ECE Flag Count",
+     "poids": 0.523
+    },
+    {
+     "feature": "Protocol",
+     "poids": 0.523
+    }
+   ]
+  }
+ ]
+}

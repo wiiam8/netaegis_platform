@@ -1,5 +1,6 @@
 """Accès aux données du dashboard (fichiers uniquement : flux + prédictions au format commun)."""
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -32,7 +33,24 @@ def discover(name: str, config: dict | None = None) -> Source:
     kind = {"Factice": "fake", "Synthétique": "synthetic"}.get(name, "real")
     pred_dir = config["paths"]["predictions"] if kind == "real" else config["paths"]["fake_predictions"].parent / f"{kind}_predictions"
     preds = {p.stem.removesuffix("_test"): p for p in sorted(Path(pred_dir).glob("*_test.parquet"))}
+    team_root = config["paths"].get("team_predictions")
+    if kind == "real" and team_root and Path(team_root).is_dir():
+        preds.update(discover_team_predictions(Path(team_root)))
     return Source(name, None, preds, kind)
+
+
+_SEED_FILE = re.compile(r"^(?P<tag>.+)_seed\d+\.parquet$")
+
+
+def discover_team_predictions(root: Path) -> dict:
+    """Prédictions de l'équipe : `predictions/<dossier>/<tag>_seed<N>.parquet` (une graine par fichier).
+
+    Renvoie « <dossier>/<tag> » -> chemin sans suffixe ; `load_model_predictions` réunit alors les graines."""
+    found = {}
+    for sub in sorted(p for p in root.iterdir() if p.is_dir()):
+        tags = sorted({m["tag"] for f in sub.glob("*_seed*.parquet") if (m := _SEED_FILE.match(f.name))})
+        found.update({f"{sub.name}/{tag}": sub / tag for tag in tags})
+    return found
 
 
 def load_flow_table(source: Source) -> pd.DataFrame:
@@ -44,7 +62,14 @@ def load_flow_table(source: Source) -> pd.DataFrame:
 
 
 def load_model_predictions(path: Path) -> pd.DataFrame:
-    return read_predictions(path)
+    """Un fichier au format commun, ou un préfixe `<tag>` dont on réunit les `<tag>_seed<N>.parquet`."""
+    path = Path(path)
+    if path.is_file():
+        return read_predictions(path)
+    files = sorted(path.parent.glob(f"{path.name}_seed*.parquet"))
+    if not files:
+        raise FileNotFoundError(f"Aucune prédiction pour {path}.")
+    return pd.concat([read_predictions(f) for f in files], ignore_index=True)
 
 
 def flow_features(source: Source, flow_id: str) -> pd.Series | None:

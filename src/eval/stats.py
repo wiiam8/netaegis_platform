@@ -1,127 +1,176 @@
-"""Module statistique (M2, guide 5.5 et tâche 3) : bootstrap en blocs temporels, Wilcoxon, McNemar, correction de Holm."""
+﻿from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable, Sequence
+from typing import Any
 
 import numpy as np
 import pandas as pd
-from scipy import stats
-from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
-
-from src.models.ssl_metrics import fpr_at_tpr
-
-METRICS: dict[str, Callable] = {
-    "pr_auc": lambda y, s, p: average_precision_score(y, s),
-    "roc_auc": lambda y, s, p: roc_auc_score(y, s),
-    "f1": lambda y, s, p: f1_score(y, p, zero_division=0),
-    "fpr_at_tpr": lambda y, s, p: fpr_at_tpr(y, s, 0.95),
-}
+from scipy.stats import chi2, wilcoxon
 
 
-def make_blocks(ts: np.ndarray, day: np.ndarray, block_s: float) -> np.ndarray:
-    """Numéro de bloc temporel par flux : les flux voisins (même fenêtre de `block_s` secondes, même jour) sont corrélés."""
-    day_codes = pd.factorize(pd.Series(day).astype(str), sort=True)[0]
-    key = day_codes.astype(np.int64) * 10_000_000 + np.floor(np.asarray(ts, dtype=np.float64) / block_s).astype(np.int64) % 10_000_000
-    return pd.factorize(key)[0]
-
-
-def block_bootstrap(
-    y: np.ndarray,
-    scores: list[np.ndarray],
-    preds: list[np.ndarray],
-    blocks: np.ndarray,
-    n: int = 200,
+def block_bootstrap_ci(
+    df: pd.DataFrame,
+    metric_fn: Callable[[pd.DataFrame], float],
+    time_col: str = "ts_end",
+    block_size: int = 1000,
+    n_bootstrap: int = 200,
     alpha: float = 0.05,
-    max_flows: int = 300_000,
-    seed: int = 0,
-    metrics: dict[str, Callable] | None = None,
-) -> pd.DataFrame:
-    """IC bootstrap par rééchantillonnage de BLOCS temporels.
+    seed: int = 42,
+) -> dict[str, float]:
+    """Estime une métrique et son IC bootstrap par blocs temporels contigus."""
+    if df.empty:
+        return {"estimate": float("nan"), "ci_low": float("nan"), "ci_high": float("nan")}
 
-    `scores[k]` et `preds[k]` sont les sorties de la graine k (alignées sur `y`). À chaque réplique on tire les blocs une seule
-    fois, on calcule la métrique pour chaque graine puis on fait la moyenne : l'IC mesure l'incertitude due à l'échantillon de
-    test (la variabilité entre graines est rapportée à part). Au-delà de `max_flows`, on sous-échantillonne des BLOCS entiers.
-    """
-    metrics = metrics or METRICS
+    if block_size <= 0:
+        raise ValueError("block_size doit être strictement positif.")
+    if n_bootstrap <= 0:
+        raise ValueError("n_bootstrap doit être strictement positif.")
+    if not (0.0 < alpha < 1.0):
+        raise ValueError("alpha doit être compris entre 0 et 1.")
+
+    ordered = (
+        df.sort_values(time_col, kind="mergesort").reset_index(drop=True)
+        if time_col in df.columns
+        else df.reset_index(drop=True)
+    )
+    n_rows = len(ordered)
+    blocks = [ordered.iloc[i : i + block_size] for i in range(0, n_rows, block_size)]
+    n_blocks = len(blocks)
+
     rng = np.random.default_rng(seed)
-    y = np.asarray(y)
-    ids = np.unique(blocks)
-    sizes = np.bincount(blocks)
-    if len(y) > max_flows:
-        order = rng.permutation(ids)
-        ids = order[: int(np.searchsorted(np.cumsum(sizes[order]), max_flows)) + 1]
-    members = {b: np.where(blocks == b)[0] for b in ids}
-    point = {k: float(np.mean([f(y, s, p) for s, p in zip(scores, preds)])) for k, f in metrics.items()}
-    draws = {k: [] for k in metrics}
-    for _ in range(n):
-        pick = rng.choice(ids, len(ids), replace=True)
-        idx = np.concatenate([members[b] for b in pick])
-        yy = y[idx]
-        if len(np.unique(yy)) < 2:
-            continue
-        for k, f in metrics.items():
-            draws[k].append(np.mean([f(yy, s[idx], p[idx]) for s, p in zip(scores, preds)]))
-    rows = []
-    for k in metrics:
-        d = np.array(draws[k], dtype=float)
-        rows.append({"metric": k, "value": point[k], "ci_low": float(np.nanquantile(d, alpha / 2)) if len(d) else np.nan,
-                     "ci_high": float(np.nanquantile(d, 1 - alpha / 2)) if len(d) else np.nan, "n_boot": len(d)})
-    return pd.DataFrame(rows)
+    point_estimate = float(metric_fn(ordered))
+    boot_values = np.empty(n_bootstrap, dtype=float)
+
+    for b in range(n_bootstrap):
+        sampled_idx = rng.integers(0, n_blocks, size=n_blocks)
+        sample_df = pd.concat([blocks[idx] for idx in sampled_idx], ignore_index=True)
+        if len(sample_df) > n_rows:
+            sample_df = sample_df.iloc[:n_rows].reset_index(drop=True)
+        boot_values[b] = float(metric_fn(sample_df))
+
+    valid = boot_values[np.isfinite(boot_values)]
+    if len(valid) == 0:
+        return {"estimate": point_estimate, "ci_low": float("nan"), "ci_high": float("nan")}
+
+    low_q = 100.0 * (alpha / 2.0)
+    high_q = 100.0 * (1.0 - alpha / 2.0)
+    return {
+        "estimate": point_estimate,
+        "ci_low": float(np.percentile(valid, low_q)),
+        "ci_high": float(np.percentile(valid, high_q)),
+    }
 
 
-def wilcoxon_paired(a: np.ndarray, b: np.ndarray) -> dict:
-    """Wilcoxon signé-rangé apparié sur les graines (exact si n <= 25). Avec n graines, p minimal bilatéral = 2 / 2^n."""
-    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
-    ok = ~(np.isnan(a) | np.isnan(b))
-    a, b = a[ok], b[ok]
-    diff = a - b
-    n = len(diff)
-    min_p = 2.0 / 2 ** n if n else 1.0
-    if n < 2 or np.allclose(diff, 0):
-        return {"n": n, "mean_diff": float(diff.mean()) if n else float("nan"), "statistic": float("nan"), "p": 1.0, "min_possible_p": min_p}
-    res = stats.wilcoxon(a, b, zero_method="wilcox", method="exact" if n <= 25 else "approx")
-    return {"n": n, "mean_diff": float(diff.mean()), "statistic": float(res.statistic), "p": float(res.pvalue), "min_possible_p": min_p}
+def wilcoxon_paired_test(
+    scores_a: Sequence[float],
+    scores_b: Sequence[float],
+    alternative: str = "two-sided",
+) -> dict[str, Any]:
+    """Applique le test de rangs signés de Wilcoxon sur des mesures appariées (ex. par graine)."""
+    a = np.asarray(scores_a, dtype=float)
+    b = np.asarray(scores_b, dtype=float)
+    if a.shape != b.shape or a.ndim != 1:
+        raise ValueError("scores_a et scores_b doivent être des vecteurs 1D de même longueur.")
+
+    mask = np.isfinite(a) & np.isfinite(b)
+    a = a[mask]
+    b = b[mask]
+    diffs = a - b
+
+    if len(diffs) == 0 or np.allclose(diffs, 0.0):
+        return {
+            "statistic": 0.0,
+            "p_value": 1.0,
+            "median_diff": 0.0,
+            "n_pairs": int(len(diffs)),
+        }
+
+    stat, p_val = wilcoxon(a, b, alternative=alternative, zero_method="wilcox")
+    return {
+        "statistic": float(stat),
+        "p_value": float(p_val),
+        "median_diff": float(np.median(diffs)),
+        "n_pairs": int(len(diffs)),
+    }
 
 
-def mcnemar_exact(y_true: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray) -> dict:
-    """McNemar exact (binomial) sur les flux appariés : b = A juste & B faux, c = A faux & B juste."""
-    y = np.asarray(y_true)
-    a_ok, b_ok = np.asarray(pred_a) == y, np.asarray(pred_b) == y
-    b, c = int((a_ok & ~b_ok).sum()), int((~a_ok & b_ok).sum())
-    p = 1.0 if b + c == 0 else float(stats.binomtest(b, b + c, 0.5).pvalue)
-    return {"a_only_correct": b, "b_only_correct": c, "p": p}
+def mcnemar_paired_test(
+    y_true: Sequence[int],
+    y_pred_a: Sequence[int],
+    y_pred_b: Sequence[int],
+    exact: bool = False,
+    correction: bool = True,
+) -> dict[str, Any]:
+    """Applique le test de McNemar sur les prédictions binaires appariées de deux modèles."""
+    yt = np.asarray(y_true, dtype=int)
+    pa = np.asarray(y_pred_a, dtype=int)
+    pb = np.asarray(y_pred_b, dtype=int)
+    if not (yt.shape == pa.shape == pb.shape):
+        raise ValueError("y_true, y_pred_a et y_pred_b doivent avoir la même forme.")
+
+    correct_a = pa == yt
+    correct_b = pb == yt
+
+    # n01 : A faux et B vrai ; n10 : A vrai et B faux
+    n01 = int(np.sum((~correct_a) & correct_b))
+    n10 = int(np.sum(correct_a & (~correct_b)))
+    n_discordant = n01 + n10
+
+    if n_discordant == 0:
+        return {
+            "n01": 0,
+            "n10": 0,
+            "statistic": 0.0,
+            "p_value": 1.0,
+            "method": "exact_binomial" if exact else "chi2",
+        }
+
+    if exact:
+        from scipy.stats import binomtest
+
+        p_val = float(
+            binomtest(min(n01, n10), n=n_discordant, p=0.5, alternative="two-sided").pvalue
+        )
+        stat = float(min(n01, n10))
+        method = "exact_binomial"
+    else:
+        num = abs(n10 - n01) - (1.0 if correction else 0.0)
+        num = max(0.0, num)
+        stat = float((num ** 2) / n_discordant)
+        p_val = float(chi2.sf(stat, df=1))
+        method = "chi2_continuity" if correction else "chi2"
+
+    return {
+        "n01": n01,
+        "n10": n10,
+        "statistic": stat,
+        "p_value": p_val,
+        "method": method,
+    }
 
 
-def holm(pvalues: list[float]) -> list[float]:
-    """Correction de Holm-Bonferroni (p ajustées, dans l'ordre d'entrée)."""
-    p = np.asarray(pvalues, dtype=float)
-    order = np.argsort(p)
-    adjusted = np.empty_like(p)
-    running = 0.0
-    m = len(p)
-    for rank, i in enumerate(order):
-        running = max(running, (m - rank) * p[i])
-        adjusted[i] = min(running, 1.0)
-    return adjusted.tolist()
+def adjust_pvalues(pvalues: Sequence[float], method: str = "holm") -> list[float]:
+    """Ajuste une liste de p-values pour comparaisons multiples ('holm' ou 'bh')."""
+    p_arr = np.asarray(pvalues, dtype=float)
+    m = len(p_arr)
+    if m == 0:
+        return []
+    if method not in {"holm", "bh"}:
+        raise ValueError("method doit être 'holm' ou 'bh'.")
 
+    order = np.argsort(p_arr)
+    sorted_p = p_arr[order]
+    adjusted_sorted = np.empty(m, dtype=float)
 
-def compare_to_reference(per_seed: dict[str, pd.DataFrame], reference: str, metric: str = "pr_auc", alpha: float = 0.05) -> pd.DataFrame:
-    """Wilcoxon de chaque modèle contre la référence sur la métrique par graine, avec correction de Holm.
+    if method == "holm":
+        factors = np.arange(m, 0, -1, dtype=float)
+        raw_adj = sorted_p * factors
+        adjusted_sorted = np.minimum(1.0, np.maximum.accumulate(raw_adj))
+    else:
+        ranks = np.arange(1, m + 1, dtype=float)
+        raw_adj = sorted_p * (m / ranks)
+        adjusted_sorted = np.minimum(1.0, np.minimum.accumulate(raw_adj[::-1])[::-1])
 
-    `per_seed[model]` : DataFrame indexé par graine. Les graines sont appariées par valeur (mêmes graines pour tous)."""
-    if reference not in per_seed:
-        raise ValueError(f"Modèle de référence absent : {reference} (disponibles : {sorted(per_seed)})")
-    ref = per_seed[reference][metric]
-    rows = []
-    for name, frame in per_seed.items():
-        if name == reference:
-            continue
-        common = ref.index.intersection(frame.index)
-        res = wilcoxon_paired(frame.loc[common, metric].to_numpy(), ref.loc[common].to_numpy())
-        rows.append({"model": name, "reference": reference, "metric": metric, **res})
-    out = pd.DataFrame(rows)
-    if out.empty:
-        return out
-    out["p_holm"] = holm(out["p"].tolist())
-    out["significant"] = out["p_holm"] < alpha
-    out["resolvable"] = out["min_possible_p"] < alpha  # faux : trop peu de graines pour atteindre le seuil
-    return out
+    out = np.empty(m, dtype=float)
+    out[order] = adjusted_sorted
+    return [float(x) for x in out]

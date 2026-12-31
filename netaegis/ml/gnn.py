@@ -28,9 +28,9 @@ def _frame(df: pd.DataFrame, x: np.ndarray) -> pd.DataFrame:
 def train_gnn(frames: dict[str, pd.DataFrame], xs: dict[str, np.ndarray], out_path: Path, epochs: int = 8, steps: int = 150,
               window_s: float = 300.0, max_edges: int = 20000, seed: int = 42, verbose: bool = True) -> dict:
     """Entraîne E-GraphSAGE (binaire) sur {train, val} (+ test pour l'évaluation) et écrit le checkpoint."""
-    from src.graph.build import build_edge_table
+    from src.graph.snapshots import build_edge_table
     from src.models.gnn_train import device_from, score_specs, train_one
-    from src.graph.build import snapshot_specs
+    from src.graph.snapshots import snapshot_specs
     from src.utils.exp_config import load_exp_config
 
     config = load_exp_config(**{"graph.window_s": window_s, "graph.max_edges": max_edges, "train.epochs": epochs,
@@ -56,7 +56,7 @@ class GnnScorer:
     @torch.no_grad()
     def score(self, df: pd.DataFrame, x: np.ndarray, only: set | None = None) -> pd.Series:
         """Probabilité d'attaque par flux (index = flow_id). `only` : ne prédire que ces flux (le reste sert de contexte)."""
-        from src.graph.build import build_edge_table, make_snapshot, snapshot_specs
+        from src.graph.snapshots import build_edge_table, make_snapshot, snapshot_specs
 
         if len(df) == 0:
             return pd.Series(dtype=float)

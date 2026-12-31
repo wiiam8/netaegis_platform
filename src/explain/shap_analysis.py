@@ -14,7 +14,7 @@ import pandas as pd
 
 from src.models.flows import feature_columns
 from src.models.gnn_train import get_classes, load_frames
-from src.models.rf import _fit, _grid, _subsample
+from src.models.rf_tabular import _fit, _grid, _subsample
 from src.utils.exp_config import load_exp_config
 
 

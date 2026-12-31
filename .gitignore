@@ -1,25 +1,60 @@
-data/
-!data/
+
+# Data: ignore generated files, keep directory structure
 data/*
 !data/raw/
 !data/interim/
 !data/processed/
+
 data/raw/*
 data/interim/*
 data/processed/*
+
 !data/raw/.gitkeep
 !data/interim/.gitkeep
 !data/processed/.gitkeep
 
+# Python
 __pycache__/
 *.py[cod]
 .venv/
+
+# Generated data and models
 *.parquet
 *.joblib
+models/*.pt
 
-# M3
+# PyTorch: graph (M1)
+logs/
+
+# XGBoost: models, predictions and regenerable logs
+models/xgboost/
+models/xgboost_v3/
+models/xgboost_v3_logz/
+models/rf_v3_logz/
+models/xgboost_p2/
+
+# Predictions and reports
+predictions/
+reports/xgboost_v3/*seed*
+
+models/xgboost_v3_multi/
+models/rf_v3/
+reports/rf_v3/*seed*
+reports/multiclass_v3_multi/*seed*
+.github/copilot-instructions.md
+*.zip
+
+tmp_diag/
+tmp_det/
+tmp_m1_det/
+backup_*/
+*.bak
+*.bak2
+
+handoff_*.zip
+
+# M3 (dashboard, MAE, Zeek)
 models/m3/
-*.pt
 reports/m3/*dummy*
 
 # NetAegis : données d'exécution (jamais commitées)
@@ -27,6 +62,12 @@ data/platform/
 .env
 logs/
 
-# modèles de démonstration livrés avec la plateforme (≈22 Mo)
+# modèles de démonstration livrés avec la plateforme (≈24 Mo) : exceptions aux règles *.joblib / *.pt ci-dessus
 !models/netaegis/
 !models/netaegis/*
+
+# checkpoints et prédictions des équipes : transmis par zip, jamais commités
+predictions/
+
+# sorties des expériences de test (synthétiques)
+models/exp/

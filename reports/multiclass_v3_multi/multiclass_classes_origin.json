@@ -1,0 +1,93 @@
+{
+  "labels": "origin",
+  "minimum_per_block": 50,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - XSS"
+  ],
+  "counts": {
+    "BENIGN": {
+      "train": 1314771,
+      "test": 579357
+    },
+    "Bot": {
+      "train": 1174,
+      "test": 476
+    },
+    "DDoS": {
+      "train": 76815,
+      "test": 12501
+    },
+    "DoS Hulk": {
+      "train": 138074,
+      "test": 14152
+    },
+    "DoS Slowhttptest": {
+      "train": 3300,
+      "test": 1205
+    },
+    "DoS slowloris": {
+      "train": 3478,
+      "test": 714
+    },
+    "FTP-Patator": {
+      "train": 4764,
+      "test": 1579
+    },
+    "PortScan": {
+      "train": 95698,
+      "test": 20046
+    },
+    "SSH-Patator": {
+      "train": 3539,
+      "test": 1192
+    },
+    "Web Attack - Brute Force": {
+      "train": 905,
+      "test": 260
+    },
+    "Web Attack - XSS": {
+      "train": 392,
+      "test": 66
+    }
+  },
+  "excluded_classes": [
+    {
+      "label": "DoS GoldenEye",
+      "train": 6176,
+      "test": 0
+    },
+    {
+      "label": "Heartbleed",
+      "train": 7,
+      "test": 0
+    },
+    {
+      "label": "Infiltration",
+      "train": 22,
+      "test": 9
+    },
+    {
+      "label": "Web Attack - Sql Injection",
+      "train": 13,
+      "test": 0
+    }
+  ],
+  "bot_macro_policy": "include",
+  "macro_f1_views": [
+    "avec Bot",
+    "sans Bot"
+  ],
+  "primary_macro_f1": "avec Bot",
+  "train_rows": 1649128,
+  "test_rows": 631557
+}

@@ -7,9 +7,13 @@ Rien n'a encore été exécuté sur le vrai CIC-IDS2017 : les résultats ci-dess
 ## 1. Mettre les vraies données
 
 1. Télécharger CIC-IDS2017 (`GeneratedLabelledFlows.zip`), extraire les 8 CSV dans `data/raw/GeneratedLabelledFlows/TrafficLabelling/`.
-2. Lancer le pipeline de M4 (dans cet ordre) : `build --force`, `folds`, `p2`, `relabel`, `redundancy`, `verify_final`.
-   Nombres de contrôle attendus : 2 827 677 / 1 515 755 / 151 714 / 882 784.
+2. Générer les données **V3** (référence de l'équipe) dans l'ordre du README, section 3 : `build`, `relabel`, `labels_v2`, `split_v3` (puis `p2` pour E5).
+   Vérifier les chiffres de contrôle (README, section 4). Le code de ce document lit V3 par défaut (`src.data.access.load_split`).
 3. Vérifier : `python -m src.models.check_real` (doit afficher uniquement [OK] ; sinon il donne la commande à lancer).
+
+> Fusion des dépôts : les modules de ce document qui portent le même nom que ceux de l'équipe ont été conservés sous un autre nom
+> (`src/eval/project_metrics.py`, `project_stats.py`, `src/graph/snapshots.py`, `src/models/rf_tabular.py`, `gnn_flow.py`,
+> `egraphsage_flow.py`). Voir [docs/FUSION.md](FUSION.md). Pour tout entraîner : [docs/ENTRAINER_TOUT.md](ENTRAINER_TOUT.md).
 
 ## 2. Lancer les expériences (source réelle)
 

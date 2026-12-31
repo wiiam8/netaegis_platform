@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "role": "M2_prototype",
+    "target_consumer": "M1_e_graphsage",
+    "seed": 42,
+    "epochs": 50,
+    "requested_edge_index": 0,
+    "target_edge_index": 0,
+    "target_dst_node": 6,
+    "num_nodes": 20,
+    "num_edges": 40,
+    "scope": "Prototype initial M2 sur graphe synthetique et modele d'exemple non entraine (hors entrainement complet E-GraphSAGE et hors resultats *_det_v3)."
+  },
+  "top_edges": [
+    {
+      "edge_index": 0,
+      "importance": 0.666491687297821
+    },
+    {
+      "edge_index": 1,
+      "importance": 0.0
+    },
+    {
+      "edge_index": 2,
+      "importance": 0.0
+    },
+    {
+      "edge_index": 3,
+      "importance": 0.0
+    },
+    {
+      "edge_index": 4,
+      "importance": 0.0
+    }
+  ],
+  "mean_node_feature_importance": [
+    0.020080603659152985,
+    0.01891673356294632,
+    0.019235920161008835,
+    0.01769036427140236,
+    0.017745669931173325,
+    0.021205823868513107,
+    0.019545096904039383,
+    0.01993528939783573
+  ],
+  "limitations": [
+    "Resultat calcule sur un graphe synthetique et un modele prototype sans entrainement complet : ne pas interpreter comme une explication validee d'attaque reelle.",
+    "L'adaptation fine aux aretes d'E-GraphSAGE et la validation par retrait d'elements sont a finaliser par/avec M1.",
+    "L'explicabilite sur les aretes (edge_mask) necessite de la prudence et doit etre verifiee sur l'architecture cible."
+  ]
+}

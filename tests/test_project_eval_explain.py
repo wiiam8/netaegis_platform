@@ -5,8 +5,8 @@ import pytest
 import torch
 
 from src.data.synthetic import generate
-from src.eval.metrics import binary_metrics
-from src.eval.stats import holm, mcnemar_exact, wilcoxon_paired
+from src.eval.project_metrics import binary_metrics
+from src.eval.project_stats import holm, mcnemar_exact, wilcoxon_paired
 from src.explain.gnn_explainer import relevant_edges
 from src.explain.shap_analysis import _class_values
 

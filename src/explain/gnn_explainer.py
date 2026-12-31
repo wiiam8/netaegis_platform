@@ -21,7 +21,7 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from src.graph.build import make_snapshot, snapshot_specs
+from src.graph.snapshots import make_snapshot, snapshot_specs
 from src.models.export_embeddings import load_checkpoint_model
 from src.models.gnn_train import _to, device_from, load_frames, make_table
 from src.utils.exp_config import load_exp_config, predictions_dir

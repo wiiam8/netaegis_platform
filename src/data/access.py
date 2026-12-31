@@ -15,10 +15,22 @@ from src.utils.config import load_config
 _SPLITS = {"train", "val", "test"}
 
 
-def _project_paths() -> tuple[Path, Path]:
+_VARIANT_KEYS = {
+    "v2": "processed",
+    "v3": "processed_v3",
+    "v3_logz": "processed_v3_logz",
+}
+DEFAULT_VARIANT = "v3"
+
+
+def _project_paths(variant: str = DEFAULT_VARIANT) -> tuple[Path, Path]:
+    """Renvoie (dossier de la variante, racine du d?p?t)."""
+    if variant not in _VARIANT_KEYS:
+        raise ValueError(f"variant doit ?tre l'une de {sorted(_VARIANT_KEYS)}.")
     config = load_config()
-    processed = Path(config["paths"]["processed"])
-    return processed, processed.parent.parent
+    processed = Path(config["paths"][_VARIANT_KEYS[variant]])
+    root = Path(config["paths"]["processed"]).parent.parent
+    return processed, root
 
 
 def _validate_split(split: str) -> None:
@@ -29,12 +41,13 @@ def _validate_split(split: str) -> None:
 def load_split(
     split: str,
     columns: Sequence[str] | None = None,
+    variant: str = DEFAULT_VARIANT,
 ) -> pd.DataFrame:
     """Charge un split, éventuellement limité aux colonnes demandées.
     Exemple : `train = load_split("train", ["flow_id", "label_bin"])`.
     """
     _validate_split(split)
-    processed, _ = _project_paths()
+    processed, _ = _project_paths(variant)
     path = processed / f"{split}.parquet"
     if not path.exists():
         raise FileNotFoundError(f"Split introuvable : {path}.")
@@ -76,22 +89,22 @@ def multiclass_classes() -> list[str]:
     return classes
 
 
-def load_meta() -> pd.DataFrame:
+def load_meta(variant: str = DEFAULT_VARIANT) -> pd.DataFrame:
     """Charge les métadonnées alignées par `flow_id` aux splits conservés.
     Exemple : `meta = load_meta()`.
     """
-    processed, _ = _project_paths()
+    processed, _ = _project_paths(variant)
     path = processed / "meta.parquet"
     if not path.exists():
         raise FileNotFoundError(f"Métadonnées introuvables : {path}.")
     return pd.read_parquet(path)
 
 
-def strict_test_mask() -> pd.Series:
+def strict_test_mask(variant: str = DEFAULT_VARIANT) -> pd.Series:
     """Construit le masque strict dans l'ordre des lignes de test.parquet.
     Exemple : `test_strict = test.loc[strict_test_mask()]`.
     """
-    processed, _ = _project_paths()
+    processed, _ = _project_paths(variant)
     test_path = processed / "test.parquet"
     meta_path = processed / "meta.parquet"
     for path in (test_path, meta_path):
@@ -115,14 +128,15 @@ def strict_test_mask() -> pd.Series:
     return flags.eq(False).rename("strict_test")
 
 
-def load_audit_labels(split: str) -> pd.DataFrame:
+def load_audit_labels(split: str, variant: str = DEFAULT_VARIANT) -> pd.DataFrame:
     """Joint les règles d'audit au split par `flow_id`, en gardant son ordre.
     Exemple : `audit = load_audit_labels("test")`.
     """
     _validate_split(split)
-    processed, _ = _project_paths()
+    processed, _ = _project_paths(variant)
     split_path = processed / f"{split}.parquet"
-    audit_path = processed / "label_audit.parquet"
+    # label_audit.parquet couvre tous les flux : il reste dans le dossier V2.
+    audit_path = _project_paths("v2")[0] / "label_audit.parquet"
     for path in (split_path, audit_path):
         if not path.exists():
             raise FileNotFoundError(f"Fichier requis introuvable : {path}.")
@@ -147,11 +161,14 @@ def load_audit_labels(split: str) -> pd.DataFrame:
     return result
 
 
-def get_cv_fold(k: int) -> tuple[np.ndarray, np.ndarray]:
+def get_cv_fold(
+    k: int, variant: str = DEFAULT_VARIANT
+) -> tuple[np.ndarray, np.ndarray]:
     """Renvoie les positions train et validation du pli CV purgé `k`.
     Exemple : `train_idx, val_idx = get_cv_fold(0)`.
     """
-    return get_fold(k, config=load_config())
+    processed, _ = _project_paths(variant)
+    return get_fold(k, config=load_config(), folds_path=processed / "folds.parquet")
 
 
 def load_p2_fold(name: str) -> pd.DataFrame:

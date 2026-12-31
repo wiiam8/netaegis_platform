@@ -15,8 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.eval.metrics import binary_metrics, multiclass_metrics, recall_per_class
-from src.eval.stats import block_bootstrap, compare_to_reference, make_blocks, mcnemar_exact
+from src.eval.project_metrics import binary_metrics, multiclass_metrics, recall_per_class
+from src.eval.project_stats import block_bootstrap, compare_to_reference, make_blocks, mcnemar_exact
 from src.models.flows import load_flows
 from src.utils.exp_config import load_exp_config, predictions_dir
 from src.utils.predictions import read_predictions

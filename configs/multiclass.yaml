@@ -1,0 +1,36 @@
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  processed_v3: data/processed_v3
+  labels_v2_all: data/processed/labels_v2_all.parquet
+  feature_list: models/features.json
+  data_config: configs/data.yaml
+  xgboost_best_bin: reports/xgboost/best_bin.json
+  rf_config: configs/rf.yaml
+  xgboost_model_dir: models/xgboost_v3_multi
+  rf_model_dir: models/rf_v3_multi
+  xgboost_prediction_dir: predictions/xgboost_v3_multi
+  rf_prediction_dir: predictions/rf_v3_multi
+  report_dir: reports/multiclass_v3_multi
+  summary_report: reports/multiclass_v3.md
+  summary_csv: reports/multiclass_v3.csv
+
+data_variant: v3
+labels: origin
+bot: include
+seed: 42
+seeds: [42, 43, 44, 45, 46]
+cv_folds: 5
+xgboost:
+  rounds: 199
+  n_jobs: 4
+rf:
+  n_estimators: 100
+  max_features: sqrt
+  max_samples: 0.5
+  min_samples_leaf: 5
+  class_weight: balanced_subsample
+  bootstrap: true
+  n_jobs: -1
+  compression: 3

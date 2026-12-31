@@ -12,10 +12,10 @@ import argparse
 import numpy as np
 import torch
 
-from src.graph.build import make_snapshot, snapshot_specs
+from src.graph.snapshots import make_snapshot, snapshot_specs
 from src.models.embeddings import save_embeddings
 from src.models.gnn_train import _to, device_from, load_frames, make_table
-from src.models.sage_gat_gcn import build_model
+from src.models.gnn_flow import build_model
 from src.utils.exp_config import load_exp_config
 
 

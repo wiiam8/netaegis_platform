@@ -1,0 +1,28 @@
+comparison,test,statistic,p_value_raw,detail,p_value_holm,p_value_bh
+mlp_feat_det_v3 vs mlp_only_det_v3,wilcoxon_pr_auc_seeds_42_46,0.0,0.0625,"median_diff=0.258145, n_pairs=5",1.0,0.09375
+mlp_feat_det_v3 vs mlp_only_det_v3,wilcoxon_f1_seeds_42_46,0.0,0.0625,"median_diff=0.379822, n_pairs=5",1.0,0.09375
+mlp_feat_det_v3 vs mlp_only_det_v3,mcnemar_seed42,28284.018904357778,0.0,"n01=3751, n10=38197, method=chi2_continuity",0.0,0.0
+mlp_feat_det_v3 vs xgb_bin_b0__v3,wilcoxon_pr_auc_seeds_42_46,0.0,0.0625,"median_diff=-0.027307, n_pairs=5",1.0,0.09375
+mlp_feat_det_v3 vs xgb_bin_b0__v3,wilcoxon_f1_seeds_42_46,0.0,0.0625,"median_diff=-0.054962, n_pairs=5",1.0,0.09375
+mlp_feat_det_v3 vs xgb_bin_b0__v3,mcnemar_seed42,2232.384004127967,0.0,"n01=7171, n10=2519, method=chi2_continuity",0.0,0.0
+gat_det_v3 vs xgb_bin_b0__v3,wilcoxon_pr_auc_seeds_42_46,0.0,0.0625,"median_diff=-0.010208, n_pairs=5",1.0,0.09375
+gat_det_v3 vs xgb_bin_b0__v3,wilcoxon_f1_seeds_42_46,3.0,0.3125,"median_diff=-0.032954, n_pairs=5",1.0,0.3835227272727273
+gat_det_v3 vs xgb_bin_b0__v3,mcnemar_seed42,9427.207306947135,0.0,"n01=15558, n10=2507, method=chi2_continuity",0.0,0.0
+gcn_det_v3 vs xgb_bin_b0__v3,wilcoxon_pr_auc_seeds_42_46,0.0,0.0625,"median_diff=-0.004859, n_pairs=5",1.0,0.09375
+gcn_det_v3 vs xgb_bin_b0__v3,wilcoxon_f1_seeds_42_46,7.0,1.0,"median_diff=0.013517, n_pairs=5",1.0,1.0
+gcn_det_v3 vs xgb_bin_b0__v3,mcnemar_seed42,605.2878913826545,1.1848105487333349e-133,"n01=1065, n10=2544, method=chi2_continuity",2.2511400425933362e-132,3.554431646200005e-133
+sage_det_v3 vs xgb_bin_b0__v3,wilcoxon_pr_auc_seeds_42_46,0.0,0.0625,"median_diff=-0.028005, n_pairs=5",1.0,0.09375
+sage_det_v3 vs xgb_bin_b0__v3,wilcoxon_f1_seeds_42_46,0.0,0.0625,"median_diff=-0.231759, n_pairs=5",1.0,0.09375
+sage_det_v3 vs xgb_bin_b0__v3,mcnemar_seed42,3030.6360496592924,0.0,"n01=8206, n10=2507, method=chi2_continuity",0.0,0.0
+gat_det_v3 vs rf_bin_b0__rf,wilcoxon_pr_auc_seeds_42_46,3.0,0.3125,"median_diff=-0.004968, n_pairs=5",1.0,0.3835227272727273
+gat_det_v3 vs rf_bin_b0__rf,wilcoxon_f1_seeds_42_46,6.0,0.8125,"median_diff=0.002897, n_pairs=5",1.0,0.8437500000000001
+gat_det_v3 vs rf_bin_b0__rf,mcnemar_seed42,3136.8961137019764,0.0,"n01=15460, n10=7055, method=chi2_continuity",0.0,0.0
+gcn_det_v3 vs rf_bin_b0__rf,wilcoxon_pr_auc_seeds_42_46,4.0,0.4375,"median_diff=0.000381, n_pairs=5",1.0,0.5135869565217391
+gcn_det_v3 vs rf_bin_b0__rf,wilcoxon_f1_seeds_42_46,5.0,0.625,"median_diff=0.052806, n_pairs=5",1.0,0.675
+gcn_det_v3 vs rf_bin_b0__rf,mcnemar_seed42,4667.501680149347,0.0,"n01=955, n10=7080, method=chi2_continuity",0.0,0.0
+gat_det_v3 vs mlp_feat_det_v3,wilcoxon_pr_auc_seeds_42_46,0.0,0.0625,"median_diff=0.020695, n_pairs=5",1.0,0.09375
+gat_det_v3 vs mlp_feat_det_v3,wilcoxon_f1_seeds_42_46,3.0,0.3125,"median_diff=0.014300, n_pairs=5",1.0,0.3835227272727273
+gat_det_v3 vs mlp_feat_det_v3,mcnemar_seed42,3162.7608412933314,0.0,"n01=15349, n10=6950, method=chi2_continuity",0.0,0.0
+gat_det_v3 vs gcn_det_v3,wilcoxon_pr_auc_seeds_42_46,2.0,0.1875,"median_diff=-0.005349, n_pairs=5",1.0,0.26644736842105265
+gat_det_v3 vs gcn_det_v3,wilcoxon_f1_seeds_42_46,5.0,0.625,"median_diff=-0.049909, n_pairs=5",1.0,0.675
+gat_det_v3 vs gcn_det_v3,mcnemar_seed42,13940.81633866068,0.0,"n01=14836, n10=306, method=chi2_continuity",0.0,0.0

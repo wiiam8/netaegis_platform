@@ -1,0 +1,16 @@
+modele,tag,graine,seuil_val,tpr_test,fpr_test
+Graphe hôtes (principal),mlp_feat_det_v3,42,0.0911,0.9393,0.0122
+Graphe hôtes (principal),mlp_feat_det_v3,43,0.0099,0.9445,0.0156
+Graphe hôtes (principal),mlp_feat_det_v3,44,0.0368,0.994,0.0208
+Graphe hôtes (principal),mlp_feat_det_v3,45,0.0576,0.8977,0.0063
+Graphe hôtes (principal),mlp_feat_det_v3,46,0.0796,0.9815,0.0116
+MLP sans graphe,mlp_only_det_v3,42,0.7164,0.5118,0.01
+MLP sans graphe,mlp_only_det_v3,43,0.3239,0.3916,0.0084
+MLP sans graphe,mlp_only_det_v3,44,0.2831,0.3917,0.0076
+MLP sans graphe,mlp_only_det_v3,45,0.3459,0.3918,0.0078
+MLP sans graphe,mlp_only_det_v3,46,0.4964,0.3582,0.0104
+Graphe IP+port,e6_B1_det_v3,42,0.5521,0.5505,0.0074
+Graphe IP+port,e6_B1_det_v3,43,0.1598,0.8115,0.0075
+Graphe IP+port,e6_B1_det_v3,44,0.3856,0.7165,0.0077
+Graphe IP+port,e6_B1_det_v3,45,0.223,0.6287,0.0077
+Graphe IP+port,e6_B1_det_v3,46,0.1797,0.9449,0.0071

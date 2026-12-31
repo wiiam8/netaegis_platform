@@ -42,7 +42,7 @@ def test_split_feature_and_class_access_shapes() -> None:
     )
 
     for split in ("train", "val", "test"):
-        frame = load_split(split, columns=["flow_id", "label_bin"])
+        frame = load_split(split, columns=["flow_id", "label_bin"], variant="v2")
         assert isinstance(frame, pd.DataFrame)
         assert frame.columns.tolist() == ["flow_id", "label_bin"]
         assert len(frame) == pq.ParquetFile(processed / f"{split}.parquet").metadata.num_rows
@@ -71,12 +71,12 @@ def test_meta_strict_mask_and_audit_labels_align_to_split_order() -> None:
     ]
     _skip_if_missing(*required)
 
-    test = load_split("test", columns=["flow_id"])
-    meta = load_meta()
+    test = load_split("test", columns=["flow_id"], variant="v2")
+    meta = load_meta(variant="v2")
     assert isinstance(meta, pd.DataFrame)
     assert {"flow_id", "seen_in_train"}.issubset(meta.columns)
 
-    mask = strict_test_mask()
+    mask = strict_test_mask(variant="v2")
     assert isinstance(mask, pd.Series)
     assert mask.dtype == bool
     assert mask.index.equals(test.index)
@@ -93,8 +93,8 @@ def test_meta_strict_mask_and_audit_labels_align_to_split_order() -> None:
     if strict_count:
         assert int(mask.sum()) == int(strict_count.group(1))
 
-    split_ids = load_split("test", columns=["flow_id"])
-    audit = load_audit_labels("test")
+    split_ids = load_split("test", columns=["flow_id"], variant="v2")
+    audit = load_audit_labels("test", variant="v2")
     assert audit.columns.tolist() == ["label_rule", "attempted_category"]
     assert audit.index.equals(split_ids.index)
     assert len(audit) == len(split_ids)
@@ -113,7 +113,7 @@ def test_cv_and_p2_access_return_real_fold_shapes() -> None:
 
     train_path = processed / "train.parquet"
     train_count = pq.ParquetFile(train_path).metadata.num_rows
-    train_indexes, validation_indexes = get_cv_fold(0)
+    train_indexes, validation_indexes = get_cv_fold(0, variant="v2")
     assert train_indexes.ndim == validation_indexes.ndim == 1
     assert len(train_indexes) + len(validation_indexes) <= train_count
     assert set(train_indexes).isdisjoint(validation_indexes)

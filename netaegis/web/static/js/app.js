@@ -2,7 +2,10 @@
 (function(){
 'use strict';
 var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-var esc = NA.esc, api = NA.api, n = NA.n;
+var esc = NA.esc, n = NA.n;
+/* Si l'utilisateur change de page pendant qu'une vue charge encore, cette vue est abandonnée au lieu d'écrire dans la nouvelle page. */
+var gen = 0, STALE = {stale: true};
+function api(){ var g = gen; return NA.api.apply(NA, arguments).then(function(r){ if (g !== gen) throw STALE; return r; }, function(e){ throw g !== gen ? STALE : e; }); }
 var TABS = [['overview','Vue d\'ensemble'], ['live','Direct 24/7'], ['scan','Analyser'], ['incidents','Incidents'], ['models','Modèles'], ['connect','Capteurs & API'], ['admin','Administration']];
 var me = null, timers = [], es = null, view = $('#view');
 
@@ -51,14 +54,14 @@ addEventListener('hashchange', function(){ if (me) route(); });
 
 /* ---------- routeur ---------- */
 async function route(){
-  cleanup();
+  gen++; cleanup();
   var parts = (location.hash || '#/overview').slice(2).split('/'), name = parts[0] || 'overview';
   $$('#tabs a').forEach(function(a){ a.classList.toggle('on', a.dataset.t === name); });
   loading();
   try {
     if (name === 'scan' && parts[1]) await scanDetail(parts[1]);
     else await ({overview: overview, live: live, scan: scanHome, incidents: incidents, models: models, connect: connect, admin: admin}[name] || overview)();
-  } catch(e) { fail(e); }
+  } catch(e) { if (e !== STALE) fail(e); }
 }
 
 /* ---------- vue d'ensemble ---------- */

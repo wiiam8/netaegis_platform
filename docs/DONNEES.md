@@ -1,5 +1,7 @@
 # Guide des données
 
+> **Référence actuelle : V3** (`data/processed_v3/`, `models/scaler_v3.joblib`). Les effectifs et tailles de ce guide décrivent la variante V2 (instantané du 2026-11-15). Chiffres V3 : train 1 649 128, val 241 111, test 631 557 (voir le [README](../README.md), section 4, et [split_v3.md](../reports/split_v3.md)). Les décisions à signer sont dans [decisions_methode.md](decisions_methode.md).
+
 ## 1. En 30 secondes
 
 Le dépôt contient le pipeline et les rapports du jeu CIC-IDS2017 ; les Parquet et
@@ -16,7 +18,9 @@ métadonnées des fichiers.
 
 ## 2. Obtenir les fichiers
 
-Lien de téléchargement : [à compléter].
+Données brutes : `GeneratedLabelledFlows.zip` de CIC-IDS2017 (UNB), déjà détenues par l'équipe, source : https://www.unb.ca/cic/datasets/ids-2017.html ; citer Sharafaldin et al., ICISSP 2018.
+
+Données préparées V3 : `donnees_v3.zip` remis par M4 (MD5 `3BA18AE3EBC7EBD4971A31A76F068172`).
 
 Les CSV sources se trouvent sous
 [data/raw/GeneratedLabelledFlows/TrafficLabelling/](../data/raw/GeneratedLabelledFlows/TrafficLabelling/)
@@ -221,13 +225,13 @@ que l'ordre de `meta.parquet` est le même. Voir [access.py](../src/data/access.
 1. Les champs réseau disponibles sont `flow_id`, `src_ip`, `dst_ip`, `src_port`,
    `dst_port`, `ts_end` et les features de `features.json`.
 2. Pour un graphe à l'instant `t`, la contrainte causale à respecter est
-   `ts_end <= t` ; ce filtrage n'est pas implémenté dans ce dépôt.
+   `ts_end <= t` ; ce filtrage est implémenté dans [src/graph/build.py](../src/graph/build.py).
 3. Les IP sont en clair dans les Parquet ; leur remappage appartient à la
    construction du graphe, pas au pipeline de données.
 4. Les flux du gap sont absents des splits finaux ; ils ne sont pas disponibles
    par `load_split`.
-5. Le répertoire [src/graph/](../src/graph/) ne contient pas de constructeur de
-   graphe dans cette révision.
+5. Le graphe causal, E-GraphSAGE et l'encodeur sont dans [src/graph/](../src/graph/) et
+   [src/models/](../src/models/) ; voir [M1_fiche_synthese.md](M1_fiche_synthese.md).
 
 **M2**
 
@@ -290,6 +294,8 @@ que l'ordre de `meta.parquet` est le même. Voir [access.py](../src/data/access.
   [data_card.md](../reports/data_card.md).
 
 ## 10. Décisions ouvertes à signer à quatre (R3)
+
+La version à signer est [decisions_methode.md](decisions_methode.md) ; la liste ci-dessous en est un extrait historique.
 
 Les paramètres sont ceux actuellement présents dans
 [data.yaml](../configs/data.yaml) ; la liste ci-dessous est à signer, pas une

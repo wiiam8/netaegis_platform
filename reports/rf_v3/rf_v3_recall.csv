@@ -1,0 +1,481 @@
+evaluation,seed,group_type,group,positive_support,recall
+labels d'origine,42,v2_family,other_change,28,0.5357142857142857
+labels d'origine,42,v2_family,portscan_infiltration,0,
+labels d'origine,42,v2_family,server_response,0,
+labels d'origine,42,v2_family,unchanged,52172,0.9829410411715096
+labels d'origine,42,label_orig_multi,BENIGN,0,
+labels d'origine,42,label_orig_multi,Bot,476,0.0
+labels d'origine,42,label_orig_multi,DDoS,12501,0.9963202943764499
+labels d'origine,42,label_orig_multi,DoS Hulk,14152,0.9855144149236857
+labels d'origine,42,label_orig_multi,DoS Slowhttptest,1205,0.921161825726141
+labels d'origine,42,label_orig_multi,DoS slowloris,714,0.9817927170868347
+labels d'origine,42,label_orig_multi,FTP-Patator,1579,0.9968334388853705
+labels d'origine,42,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,42,label_orig_multi,PortScan,20046,0.9987528684026739
+labels d'origine,42,label_orig_multi,SSH-Patator,1192,0.9748322147651006
+labels d'origine,42,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,42,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted comptés,42,v2_family,other_change,318,0.0440251572327044
+v2 — Attempted comptés,42,v2_family,portscan_infiltration,29787,0.0011078658475173733
+v2 — Attempted comptés,42,v2_family,server_response,5312,0.002447289156626506
+v2 — Attempted comptés,42,v2_family,unchanged,52172,0.9829410411715096
+v2 — Attempted comptés,42,label_orig_multi,BENIGN,35397,0.001299545159194282
+v2 — Attempted comptés,42,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,42,label_orig_multi,DDoS,12501,0.9963202943764499
+v2 — Attempted comptés,42,label_orig_multi,DoS Hulk,14152,0.9855144149236857
+v2 — Attempted comptés,42,label_orig_multi,DoS Slowhttptest,1205,0.921161825726141
+v2 — Attempted comptés,42,label_orig_multi,DoS slowloris,709,0.9887165021156559
+v2 — Attempted comptés,42,label_orig_multi,FTP-Patator,1578,0.9968314321926489
+v2 — Attempted comptés,42,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,42,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted comptés,42,label_orig_multi,SSH-Patator,1192,0.9748322147651006
+v2 — Attempted comptés,42,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,42,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted exclus,42,v2_family,other_change,2,0.0
+v2 — Attempted exclus,42,v2_family,portscan_infiltration,29787,0.0011078658475173733
+v2 — Attempted exclus,42,v2_family,server_response,4130,0.00048426150121065375
+v2 — Attempted exclus,42,v2_family,unchanged,39033,0.9950298465401071
+v2 — Attempted exclus,42,label_orig_multi,BENIGN,33918,0.001031900465829353
+v2 — Attempted exclus,42,label_orig_multi,Bot,0,
+v2 — Attempted exclus,42,label_orig_multi,DDoS,12501,0.9963202943764499
+v2 — Attempted exclus,42,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,42,label_orig_multi,DoS Slowhttptest,399,0.7644110275689223
+v2 — Attempted exclus,42,label_orig_multi,DoS slowloris,558,0.996415770609319
+v2 — Attempted exclus,42,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,42,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,42,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted exclus,42,label_orig_multi,SSH-Patator,599,0.9582637729549248
+v2 — Attempted exclus,42,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,42,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,43,v2_family,other_change,28,0.5357142857142857
+labels d'origine,43,v2_family,portscan_infiltration,0,
+labels d'origine,43,v2_family,server_response,0,
+labels d'origine,43,v2_family,unchanged,52172,0.9827110327378671
+labels d'origine,43,label_orig_multi,BENIGN,0,
+labels d'origine,43,label_orig_multi,Bot,476,0.0
+labels d'origine,43,label_orig_multi,DDoS,12501,0.9964802815774738
+labels d'origine,43,label_orig_multi,DoS Hulk,14152,0.9864330130016958
+labels d'origine,43,label_orig_multi,DoS Slowhttptest,1205,0.9161825726141078
+labels d'origine,43,label_orig_multi,DoS slowloris,714,0.9817927170868347
+labels d'origine,43,label_orig_multi,FTP-Patator,1579,0.9968334388853705
+labels d'origine,43,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,43,label_orig_multi,PortScan,20046,0.997854933652599
+labels d'origine,43,label_orig_multi,SSH-Patator,1192,0.9731543624161074
+labels d'origine,43,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,43,label_orig_multi,Web Attack - XSS,66,0.8939393939393939
+v2 — Attempted comptés,43,v2_family,other_change,318,0.0440251572327044
+v2 — Attempted comptés,43,v2_family,portscan_infiltration,29787,0.0008057206163762715
+v2 — Attempted comptés,43,v2_family,server_response,5312,0.0030120481927710845
+v2 — Attempted comptés,43,v2_family,unchanged,52172,0.9827110327378671
+v2 — Attempted comptés,43,label_orig_multi,BENIGN,35397,0.0011300392688645931
+v2 — Attempted comptés,43,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,43,label_orig_multi,DDoS,12501,0.9964802815774738
+v2 — Attempted comptés,43,label_orig_multi,DoS Hulk,14152,0.9864330130016958
+v2 — Attempted comptés,43,label_orig_multi,DoS Slowhttptest,1205,0.9161825726141078
+v2 — Attempted comptés,43,label_orig_multi,DoS slowloris,709,0.9887165021156559
+v2 — Attempted comptés,43,label_orig_multi,FTP-Patator,1578,0.9968314321926489
+v2 — Attempted comptés,43,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,43,label_orig_multi,PortScan,20046,0.997854933652599
+v2 — Attempted comptés,43,label_orig_multi,SSH-Patator,1192,0.9731543624161074
+v2 — Attempted comptés,43,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,43,label_orig_multi,Web Attack - XSS,66,0.8939393939393939
+v2 — Attempted exclus,43,v2_family,other_change,2,0.0
+v2 — Attempted exclus,43,v2_family,portscan_infiltration,29787,0.0008057206163762715
+v2 — Attempted exclus,43,v2_family,server_response,4130,0.001694915254237288
+v2 — Attempted exclus,43,v2_family,unchanged,39033,0.9944662208900161
+v2 — Attempted exclus,43,label_orig_multi,BENIGN,33918,0.0009139689840202842
+v2 — Attempted exclus,43,label_orig_multi,Bot,0,
+v2 — Attempted exclus,43,label_orig_multi,DDoS,12501,0.9964802815774738
+v2 — Attempted exclus,43,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,43,label_orig_multi,DoS Slowhttptest,399,0.7493734335839599
+v2 — Attempted exclus,43,label_orig_multi,DoS slowloris,558,0.9946236559139785
+v2 — Attempted exclus,43,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,43,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,43,label_orig_multi,PortScan,20046,0.997854933652599
+v2 — Attempted exclus,43,label_orig_multi,SSH-Patator,599,0.9599332220367279
+v2 — Attempted exclus,43,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,43,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,44,v2_family,other_change,28,0.5714285714285714
+labels d'origine,44,v2_family,portscan_infiltration,0,
+labels d'origine,44,v2_family,server_response,0,
+labels d'origine,44,v2_family,unchanged,52172,0.9829985432799203
+labels d'origine,44,label_orig_multi,BENIGN,0,
+labels d'origine,44,label_orig_multi,Bot,476,0.0
+labels d'origine,44,label_orig_multi,DDoS,12501,0.9964002879769619
+labels d'origine,44,label_orig_multi,DoS Hulk,14152,0.9864330130016958
+labels d'origine,44,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+labels d'origine,44,label_orig_multi,DoS slowloris,714,0.9817927170868347
+labels d'origine,44,label_orig_multi,FTP-Patator,1579,0.9962001266624446
+labels d'origine,44,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,44,label_orig_multi,PortScan,20046,0.9987528684026739
+labels d'origine,44,label_orig_multi,SSH-Patator,1192,0.9731543624161074
+labels d'origine,44,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,44,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted comptés,44,v2_family,other_change,318,0.04716981132075472
+v2 — Attempted comptés,44,v2_family,portscan_infiltration,29787,0.0009400073857723167
+v2 — Attempted comptés,44,v2_family,server_response,5312,0.0030120481927710845
+v2 — Attempted comptés,44,v2_family,unchanged,52172,0.9829985432799203
+v2 — Attempted comptés,44,label_orig_multi,BENIGN,35397,0.0012430431957510524
+v2 — Attempted comptés,44,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,44,label_orig_multi,DDoS,12501,0.9964002879769619
+v2 — Attempted comptés,44,label_orig_multi,DoS Hulk,14152,0.9864330130016958
+v2 — Attempted comptés,44,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+v2 — Attempted comptés,44,label_orig_multi,DoS slowloris,709,0.9887165021156559
+v2 — Attempted comptés,44,label_orig_multi,FTP-Patator,1578,0.9961977186311787
+v2 — Attempted comptés,44,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,44,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted comptés,44,label_orig_multi,SSH-Patator,1192,0.9731543624161074
+v2 — Attempted comptés,44,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,44,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted exclus,44,v2_family,other_change,2,0.0
+v2 — Attempted exclus,44,v2_family,portscan_infiltration,29787,0.0009400073857723167
+v2 — Attempted exclus,44,v2_family,server_response,4130,0.001694915254237288
+v2 — Attempted exclus,44,v2_family,unchanged,39033,0.9948505111059872
+v2 — Attempted exclus,44,label_orig_multi,BENIGN,33918,0.001031900465829353
+v2 — Attempted exclus,44,label_orig_multi,Bot,0,
+v2 — Attempted exclus,44,label_orig_multi,DDoS,12501,0.9964002879769619
+v2 — Attempted exclus,44,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,44,label_orig_multi,DoS Slowhttptest,399,0.7468671679197995
+v2 — Attempted exclus,44,label_orig_multi,DoS slowloris,558,0.9946236559139785
+v2 — Attempted exclus,44,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,44,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,44,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted exclus,44,label_orig_multi,SSH-Patator,599,0.9582637729549248
+v2 — Attempted exclus,44,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,44,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,45,v2_family,other_change,28,0.5357142857142857
+labels d'origine,45,v2_family,portscan_infiltration,0,
+labels d'origine,45,v2_family,server_response,0,
+labels d'origine,45,v2_family,unchanged,52172,0.9826151958905159
+labels d'origine,45,label_orig_multi,BENIGN,0,
+labels d'origine,45,label_orig_multi,Bot,476,0.0
+labels d'origine,45,label_orig_multi,DDoS,12501,0.9970402367810575
+labels d'origine,45,label_orig_multi,DoS Hulk,14152,0.9855144149236857
+labels d'origine,45,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+labels d'origine,45,label_orig_multi,DoS slowloris,714,0.9817927170868347
+labels d'origine,45,label_orig_multi,FTP-Patator,1579,0.9962001266624446
+labels d'origine,45,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,45,label_orig_multi,PortScan,20046,0.997854933652599
+labels d'origine,45,label_orig_multi,SSH-Patator,1192,0.9756711409395973
+labels d'origine,45,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,45,label_orig_multi,Web Attack - XSS,66,0.8939393939393939
+v2 — Attempted comptés,45,v2_family,other_change,318,0.0440251572327044
+v2 — Attempted comptés,45,v2_family,portscan_infiltration,29787,0.0008392923087252828
+v2 — Attempted comptés,45,v2_family,server_response,5312,0.00470632530120482
+v2 — Attempted comptés,45,v2_family,unchanged,52172,0.9826151958905159
+v2 — Attempted comptés,45,label_orig_multi,BENIGN,35397,0.0014125490860807412
+v2 — Attempted comptés,45,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,45,label_orig_multi,DDoS,12501,0.9970402367810575
+v2 — Attempted comptés,45,label_orig_multi,DoS Hulk,14152,0.9855144149236857
+v2 — Attempted comptés,45,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+v2 — Attempted comptés,45,label_orig_multi,DoS slowloris,709,0.9887165021156559
+v2 — Attempted comptés,45,label_orig_multi,FTP-Patator,1578,0.9961977186311787
+v2 — Attempted comptés,45,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,45,label_orig_multi,PortScan,20046,0.997854933652599
+v2 — Attempted comptés,45,label_orig_multi,SSH-Patator,1192,0.9756711409395973
+v2 — Attempted comptés,45,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,45,label_orig_multi,Web Attack - XSS,66,0.8939393939393939
+v2 — Attempted exclus,45,v2_family,other_change,2,0.0
+v2 — Attempted exclus,45,v2_family,portscan_infiltration,29787,0.0008392923087252828
+v2 — Attempted exclus,45,v2_family,server_response,4130,0.001694915254237288
+v2 — Attempted exclus,45,v2_family,unchanged,39033,0.9946199369764046
+v2 — Attempted exclus,45,label_orig_multi,BENIGN,33918,0.0009434518544725514
+v2 — Attempted exclus,45,label_orig_multi,Bot,0,
+v2 — Attempted exclus,45,label_orig_multi,DDoS,12501,0.9970402367810575
+v2 — Attempted exclus,45,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,45,label_orig_multi,DoS Slowhttptest,399,0.7468671679197995
+v2 — Attempted exclus,45,label_orig_multi,DoS slowloris,558,0.9946236559139785
+v2 — Attempted exclus,45,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,45,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,45,label_orig_multi,PortScan,20046,0.997854933652599
+v2 — Attempted exclus,45,label_orig_multi,SSH-Patator,599,0.9599332220367279
+v2 — Attempted exclus,45,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,45,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,46,v2_family,other_change,28,0.5714285714285714
+labels d'origine,46,v2_family,portscan_infiltration,0,
+labels d'origine,46,v2_family,server_response,0,
+labels d'origine,46,v2_family,unchanged,52172,0.983247719083033
+labels d'origine,46,label_orig_multi,BENIGN,0,
+labels d'origine,46,label_orig_multi,Bot,476,0.0
+labels d'origine,46,label_orig_multi,DDoS,12501,0.9970402367810575
+labels d'origine,46,label_orig_multi,DoS Hulk,14152,0.9877755794234031
+labels d'origine,46,label_orig_multi,DoS Slowhttptest,1205,0.91701244813278
+labels d'origine,46,label_orig_multi,DoS slowloris,714,0.9831932773109243
+labels d'origine,46,label_orig_multi,FTP-Patator,1579,0.9962001266624446
+labels d'origine,46,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,46,label_orig_multi,PortScan,20046,0.997805048388706
+labels d'origine,46,label_orig_multi,SSH-Patator,1192,0.9748322147651006
+labels d'origine,46,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,46,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted comptés,46,v2_family,other_change,318,0.04716981132075472
+v2 — Attempted comptés,46,v2_family,portscan_infiltration,29787,0.0009064356934233055
+v2 — Attempted comptés,46,v2_family,server_response,5312,0.003200301204819277
+v2 — Attempted comptés,46,v2_family,unchanged,52172,0.983247719083033
+v2 — Attempted comptés,46,label_orig_multi,BENIGN,35397,0.0012430431957510524
+v2 — Attempted comptés,46,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,46,label_orig_multi,DDoS,12501,0.9970402367810575
+v2 — Attempted comptés,46,label_orig_multi,DoS Hulk,14152,0.9877755794234031
+v2 — Attempted comptés,46,label_orig_multi,DoS Slowhttptest,1205,0.91701244813278
+v2 — Attempted comptés,46,label_orig_multi,DoS slowloris,709,0.9901269393511989
+v2 — Attempted comptés,46,label_orig_multi,FTP-Patator,1578,0.9961977186311787
+v2 — Attempted comptés,46,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,46,label_orig_multi,PortScan,20046,0.997805048388706
+v2 — Attempted comptés,46,label_orig_multi,SSH-Patator,1192,0.9748322147651006
+v2 — Attempted comptés,46,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,46,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted exclus,46,v2_family,other_change,2,0.0
+v2 — Attempted exclus,46,v2_family,portscan_infiltration,29787,0.0009064356934233055
+v2 — Attempted exclus,46,v2_family,server_response,4130,0.001694915254237288
+v2 — Attempted exclus,46,v2_family,unchanged,39033,0.994645556324136
+v2 — Attempted exclus,46,label_orig_multi,BENIGN,33918,0.001002417595377086
+v2 — Attempted exclus,46,label_orig_multi,Bot,0,
+v2 — Attempted exclus,46,label_orig_multi,DDoS,12501,0.9970402367810575
+v2 — Attempted exclus,46,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,46,label_orig_multi,DoS Slowhttptest,399,0.7518796992481203
+v2 — Attempted exclus,46,label_orig_multi,DoS slowloris,558,0.996415770609319
+v2 — Attempted exclus,46,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,46,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,46,label_orig_multi,PortScan,20046,0.997805048388706
+v2 — Attempted exclus,46,label_orig_multi,SSH-Patator,599,0.9582637729549248
+v2 — Attempted exclus,46,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,46,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,47,v2_family,other_change,28,0.5714285714285714
+labels d'origine,47,v2_family,portscan_infiltration,0,
+labels d'origine,47,v2_family,server_response,0,
+labels d'origine,47,v2_family,unchanged,52172,0.9829985432799203
+labels d'origine,47,label_orig_multi,BENIGN,0,
+labels d'origine,47,label_orig_multi,Bot,476,0.0
+labels d'origine,47,label_orig_multi,DDoS,12501,0.9964802815774738
+labels d'origine,47,label_orig_multi,DoS Hulk,14152,0.9866449971735444
+labels d'origine,47,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+labels d'origine,47,label_orig_multi,DoS slowloris,714,0.9817927170868347
+labels d'origine,47,label_orig_multi,FTP-Patator,1579,0.9981000633312223
+labels d'origine,47,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,47,label_orig_multi,PortScan,20046,0.9983039010276364
+labels d'origine,47,label_orig_multi,SSH-Patator,1192,0.9748322147651006
+labels d'origine,47,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,47,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted comptés,47,v2_family,other_change,318,0.04716981132075472
+v2 — Attempted comptés,47,v2_family,portscan_infiltration,29787,0.0009735790781213281
+v2 — Attempted comptés,47,v2_family,server_response,5312,0.0018825301204819277
+v2 — Attempted comptés,47,v2_family,unchanged,52172,0.9829985432799203
+v2 — Attempted comptés,47,label_orig_multi,BENIGN,35397,0.0011017882871429783
+v2 — Attempted comptés,47,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,47,label_orig_multi,DDoS,12501,0.9964802815774738
+v2 — Attempted comptés,47,label_orig_multi,DoS Hulk,14152,0.9866449971735444
+v2 — Attempted comptés,47,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+v2 — Attempted comptés,47,label_orig_multi,DoS slowloris,709,0.9887165021156559
+v2 — Attempted comptés,47,label_orig_multi,FTP-Patator,1578,0.9980988593155894
+v2 — Attempted comptés,47,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,47,label_orig_multi,PortScan,20046,0.9983039010276364
+v2 — Attempted comptés,47,label_orig_multi,SSH-Patator,1192,0.9748322147651006
+v2 — Attempted comptés,47,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,47,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted exclus,47,v2_family,other_change,2,0.0
+v2 — Attempted exclus,47,v2_family,portscan_infiltration,29787,0.0009735790781213281
+v2 — Attempted exclus,47,v2_family,server_response,4130,0.00048426150121065375
+v2 — Attempted exclus,47,v2_family,unchanged,39033,0.9946711756718674
+v2 — Attempted exclus,47,label_orig_multi,BENIGN,33918,0.0009139689840202842
+v2 — Attempted exclus,47,label_orig_multi,Bot,0,
+v2 — Attempted exclus,47,label_orig_multi,DDoS,12501,0.9964802815774738
+v2 — Attempted exclus,47,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,47,label_orig_multi,DoS Slowhttptest,399,0.7468671679197995
+v2 — Attempted exclus,47,label_orig_multi,DoS slowloris,558,0.9946236559139785
+v2 — Attempted exclus,47,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,47,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,47,label_orig_multi,PortScan,20046,0.9983039010276364
+v2 — Attempted exclus,47,label_orig_multi,SSH-Patator,599,0.9599332220367279
+v2 — Attempted exclus,47,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,47,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,48,v2_family,other_change,28,0.5714285714285714
+labels d'origine,48,v2_family,portscan_infiltration,0,
+labels d'origine,48,v2_family,server_response,0,
+labels d'origine,48,v2_family,unchanged,52172,0.9821935137621712
+labels d'origine,48,label_orig_multi,BENIGN,0,
+labels d'origine,48,label_orig_multi,Bot,476,0.0
+labels d'origine,48,label_orig_multi,DDoS,12501,0.9964002879769619
+labels d'origine,48,label_orig_multi,DoS Hulk,14152,0.9845251554550594
+labels d'origine,48,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+labels d'origine,48,label_orig_multi,DoS slowloris,714,0.9803921568627451
+labels d'origine,48,label_orig_multi,FTP-Patator,1579,0.9968334388853705
+labels d'origine,48,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,48,label_orig_multi,PortScan,20046,0.9981043599720643
+labels d'origine,48,label_orig_multi,SSH-Patator,1192,0.9714765100671141
+labels d'origine,48,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,48,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted comptés,48,v2_family,other_change,318,0.04716981132075472
+v2 — Attempted comptés,48,v2_family,portscan_infiltration,29787,0.001074294155168362
+v2 — Attempted comptés,48,v2_family,server_response,5312,0.0030120481927710845
+v2 — Attempted comptés,48,v2_family,unchanged,52172,0.9821935137621712
+v2 — Attempted comptés,48,label_orig_multi,BENIGN,35397,0.0013560471226375117
+v2 — Attempted comptés,48,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,48,label_orig_multi,DDoS,12501,0.9964002879769619
+v2 — Attempted comptés,48,label_orig_multi,DoS Hulk,14152,0.9845251554550594
+v2 — Attempted comptés,48,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+v2 — Attempted comptés,48,label_orig_multi,DoS slowloris,709,0.9873060648801129
+v2 — Attempted comptés,48,label_orig_multi,FTP-Patator,1578,0.9968314321926489
+v2 — Attempted comptés,48,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,48,label_orig_multi,PortScan,20046,0.9981043599720643
+v2 — Attempted comptés,48,label_orig_multi,SSH-Patator,1192,0.9714765100671141
+v2 — Attempted comptés,48,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,48,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted exclus,48,v2_family,other_change,2,0.0
+v2 — Attempted exclus,48,v2_family,portscan_infiltration,29787,0.001074294155168362
+v2 — Attempted exclus,48,v2_family,server_response,4130,0.001694915254237288
+v2 — Attempted exclus,48,v2_family,unchanged,39033,0.9944662208900161
+v2 — Attempted exclus,48,label_orig_multi,BENIGN,33918,0.001149831947638422
+v2 — Attempted exclus,48,label_orig_multi,Bot,0,
+v2 — Attempted exclus,48,label_orig_multi,DDoS,12501,0.9964002879769619
+v2 — Attempted exclus,48,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,48,label_orig_multi,DoS Slowhttptest,399,0.7468671679197995
+v2 — Attempted exclus,48,label_orig_multi,DoS slowloris,558,0.9946236559139785
+v2 — Attempted exclus,48,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,48,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,48,label_orig_multi,PortScan,20046,0.9981043599720643
+v2 — Attempted exclus,48,label_orig_multi,SSH-Patator,599,0.9549248747913188
+v2 — Attempted exclus,48,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,48,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,49,v2_family,other_change,28,0.5714285714285714
+labels d'origine,49,v2_family,portscan_infiltration,0,
+labels d'origine,49,v2_family,server_response,0,
+labels d'origine,49,v2_family,unchanged,52172,0.9828452043241586
+labels d'origine,49,label_orig_multi,BENIGN,0,
+labels d'origine,49,label_orig_multi,Bot,476,0.0
+labels d'origine,49,label_orig_multi,DDoS,12501,0.9966402687784978
+labels d'origine,49,label_orig_multi,DoS Hulk,14152,0.9860090446579989
+labels d'origine,49,label_orig_multi,DoS Slowhttptest,1205,0.9145228215767635
+labels d'origine,49,label_orig_multi,DoS slowloris,714,0.9803921568627451
+labels d'origine,49,label_orig_multi,FTP-Patator,1579,0.9968334388853705
+labels d'origine,49,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,49,label_orig_multi,PortScan,20046,0.9983039010276364
+labels d'origine,49,label_orig_multi,SSH-Patator,1192,0.9773489932885906
+labels d'origine,49,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,49,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted comptés,49,v2_family,other_change,318,0.04716981132075472
+v2 — Attempted comptés,49,v2_family,portscan_infiltration,29787,0.001611441232752543
+v2 — Attempted comptés,49,v2_family,server_response,5312,0.003200301204819277
+v2 — Attempted comptés,49,v2_family,unchanged,52172,0.9828452043241586
+v2 — Attempted comptés,49,label_orig_multi,BENIGN,35397,0.0018363138119049636
+v2 — Attempted comptés,49,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,49,label_orig_multi,DDoS,12501,0.9966402687784978
+v2 — Attempted comptés,49,label_orig_multi,DoS Hulk,14152,0.9860090446579989
+v2 — Attempted comptés,49,label_orig_multi,DoS Slowhttptest,1205,0.9145228215767635
+v2 — Attempted comptés,49,label_orig_multi,DoS slowloris,709,0.9873060648801129
+v2 — Attempted comptés,49,label_orig_multi,FTP-Patator,1578,0.9968314321926489
+v2 — Attempted comptés,49,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,49,label_orig_multi,PortScan,20046,0.9983039010276364
+v2 — Attempted comptés,49,label_orig_multi,SSH-Patator,1192,0.9773489932885906
+v2 — Attempted comptés,49,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,49,label_orig_multi,Web Attack - XSS,66,0.9090909090909091
+v2 — Attempted exclus,49,v2_family,other_change,2,0.0
+v2 — Attempted exclus,49,v2_family,portscan_infiltration,29787,0.001611441232752543
+v2 — Attempted exclus,49,v2_family,server_response,4130,0.001694915254237288
+v2 — Attempted exclus,49,v2_family,unchanged,39033,0.9946711756718674
+v2 — Attempted exclus,49,label_orig_multi,BENIGN,33918,0.001621557874874698
+v2 — Attempted exclus,49,label_orig_multi,Bot,0,
+v2 — Attempted exclus,49,label_orig_multi,DDoS,12501,0.9966402687784978
+v2 — Attempted exclus,49,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,49,label_orig_multi,DoS Slowhttptest,399,0.7443609022556391
+v2 — Attempted exclus,49,label_orig_multi,DoS slowloris,558,0.9946236559139785
+v2 — Attempted exclus,49,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,49,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,49,label_orig_multi,PortScan,20046,0.9983039010276364
+v2 — Attempted exclus,49,label_orig_multi,SSH-Patator,599,0.9582637729549248
+v2 — Attempted exclus,49,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,49,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,50,v2_family,other_change,28,0.5714285714285714
+labels d'origine,50,v2_family,portscan_infiltration,0,
+labels d'origine,50,v2_family,server_response,0,
+labels d'origine,50,v2_family,unchanged,52172,0.983247719083033
+labels d'origine,50,label_orig_multi,BENIGN,0,
+labels d'origine,50,label_orig_multi,Bot,476,0.0
+labels d'origine,50,label_orig_multi,DDoS,12501,0.9964002879769619
+labels d'origine,50,label_orig_multi,DoS Hulk,14152,0.9869983041266253
+labels d'origine,50,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+labels d'origine,50,label_orig_multi,DoS slowloris,714,0.9831932773109243
+labels d'origine,50,label_orig_multi,FTP-Patator,1579,0.9962001266624446
+labels d'origine,50,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,50,label_orig_multi,PortScan,20046,0.9987528684026739
+labels d'origine,50,label_orig_multi,SSH-Patator,1192,0.9756711409395973
+labels d'origine,50,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,50,label_orig_multi,Web Attack - XSS,66,0.9242424242424242
+v2 — Attempted comptés,50,v2_family,other_change,318,0.04716981132075472
+v2 — Attempted comptés,50,v2_family,portscan_infiltration,29787,0.0007385772316782489
+v2 — Attempted comptés,50,v2_family,server_response,5312,0.0020707831325301206
+v2 — Attempted comptés,50,v2_family,unchanged,52172,0.983247719083033
+v2 — Attempted comptés,50,label_orig_multi,BENIGN,35397,0.0009322823968132892
+v2 — Attempted comptés,50,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,50,label_orig_multi,DDoS,12501,0.9964002879769619
+v2 — Attempted comptés,50,label_orig_multi,DoS Hulk,14152,0.9869983041266253
+v2 — Attempted comptés,50,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+v2 — Attempted comptés,50,label_orig_multi,DoS slowloris,709,0.9901269393511989
+v2 — Attempted comptés,50,label_orig_multi,FTP-Patator,1578,0.9961977186311787
+v2 — Attempted comptés,50,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,50,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted comptés,50,label_orig_multi,SSH-Patator,1192,0.9756711409395973
+v2 — Attempted comptés,50,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,50,label_orig_multi,Web Attack - XSS,66,0.9242424242424242
+v2 — Attempted exclus,50,v2_family,other_change,2,0.0
+v2 — Attempted exclus,50,v2_family,portscan_infiltration,29787,0.0007385772316782489
+v2 — Attempted exclus,50,v2_family,server_response,4130,0.00048426150121065375
+v2 — Attempted exclus,50,v2_family,unchanged,39033,0.9949017498014501
+v2 — Attempted exclus,50,label_orig_multi,BENIGN,33918,0.0007075888908544136
+v2 — Attempted exclus,50,label_orig_multi,Bot,0,
+v2 — Attempted exclus,50,label_orig_multi,DDoS,12501,0.9964002879769619
+v2 — Attempted exclus,50,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,50,label_orig_multi,DoS Slowhttptest,399,0.7468671679197995
+v2 — Attempted exclus,50,label_orig_multi,DoS slowloris,558,0.996415770609319
+v2 — Attempted exclus,50,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,50,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,50,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted exclus,50,label_orig_multi,SSH-Patator,599,0.9599332220367279
+v2 — Attempted exclus,50,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,50,label_orig_multi,Web Attack - XSS,3,0.6666666666666666
+labels d'origine,51,v2_family,other_change,28,0.5357142857142857
+labels d'origine,51,v2_family,portscan_infiltration,0,
+labels d'origine,51,v2_family,server_response,0,
+labels d'origine,51,v2_family,unchanged,52172,0.9835735643640267
+labels d'origine,51,label_orig_multi,BENIGN,0,
+labels d'origine,51,label_orig_multi,Bot,476,0.0
+labels d'origine,51,label_orig_multi,DDoS,12501,0.9973602111831054
+labels d'origine,51,label_orig_multi,DoS Hulk,14152,0.987351611079706
+labels d'origine,51,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+labels d'origine,51,label_orig_multi,DoS slowloris,714,0.9803921568627451
+labels d'origine,51,label_orig_multi,FTP-Patator,1579,0.9974667511082964
+labels d'origine,51,label_orig_multi,Infiltration,9,0.7777777777777778
+labels d'origine,51,label_orig_multi,PortScan,20046,0.9987528684026739
+labels d'origine,51,label_orig_multi,SSH-Patator,1192,0.9765100671140939
+labels d'origine,51,label_orig_multi,Web Attack - Brute Force,260,1.0
+labels d'origine,51,label_orig_multi,Web Attack - XSS,66,0.8939393939393939
+v2 — Attempted comptés,51,v2_family,other_change,318,0.0440251572327044
+v2 — Attempted comptés,51,v2_family,portscan_infiltration,29787,0.0009064356934233055
+v2 — Attempted comptés,51,v2_family,server_response,5312,0.0026355421686746986
+v2 — Attempted comptés,51,v2_family,unchanged,52172,0.9835735643640267
+v2 — Attempted comptés,51,label_orig_multi,BENIGN,35397,0.0011582902505862078
+v2 — Attempted comptés,51,label_orig_multi,Bot,474,0.0
+v2 — Attempted comptés,51,label_orig_multi,DDoS,12501,0.9973602111831054
+v2 — Attempted comptés,51,label_orig_multi,DoS Hulk,14152,0.987351611079706
+v2 — Attempted comptés,51,label_orig_multi,DoS Slowhttptest,1205,0.9153526970954357
+v2 — Attempted comptés,51,label_orig_multi,DoS slowloris,709,0.9873060648801129
+v2 — Attempted comptés,51,label_orig_multi,FTP-Patator,1578,0.9974651457541192
+v2 — Attempted comptés,51,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted comptés,51,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted comptés,51,label_orig_multi,SSH-Patator,1192,0.9765100671140939
+v2 — Attempted comptés,51,label_orig_multi,Web Attack - Brute Force,260,1.0
+v2 — Attempted comptés,51,label_orig_multi,Web Attack - XSS,66,0.8939393939393939
+v2 — Attempted exclus,51,v2_family,other_change,2,0.0
+v2 — Attempted exclus,51,v2_family,portscan_infiltration,29787,0.0009064356934233055
+v2 — Attempted exclus,51,v2_family,server_response,4130,0.0014527845036319612
+v2 — Attempted exclus,51,v2_family,unchanged,39033,0.9951835626264955
+v2 — Attempted exclus,51,label_orig_multi,BENIGN,33918,0.0009729347249248187
+v2 — Attempted exclus,51,label_orig_multi,Bot,0,
+v2 — Attempted exclus,51,label_orig_multi,DDoS,12501,0.9973602111831054
+v2 — Attempted exclus,51,label_orig_multi,DoS Hulk,4100,1.0
+v2 — Attempted exclus,51,label_orig_multi,DoS Slowhttptest,399,0.7468671679197995
+v2 — Attempted exclus,51,label_orig_multi,DoS slowloris,558,0.9946236559139785
+v2 — Attempted exclus,51,label_orig_multi,FTP-Patator,806,1.0
+v2 — Attempted exclus,51,label_orig_multi,Infiltration,9,0.7777777777777778
+v2 — Attempted exclus,51,label_orig_multi,PortScan,20046,0.9987528684026739
+v2 — Attempted exclus,51,label_orig_multi,SSH-Patator,599,0.9599332220367279
+v2 — Attempted exclus,51,label_orig_multi,Web Attack - Brute Force,13,1.0
+v2 — Attempted exclus,51,label_orig_multi,Web Attack - XSS,3,0.6666666666666666

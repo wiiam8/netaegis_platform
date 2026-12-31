@@ -14,11 +14,11 @@ import pandas as pd
 import torch
 from sklearn.metrics import average_precision_score
 
-from src.graph.build import make_snapshot, snapshot_specs
+from src.graph.snapshots import make_snapshot, snapshot_specs
 from src.models.export_embeddings import load_checkpoint_model
 from src.models.flows import feature_columns
 from src.models.gnn_train import _to, device_from, load_frames, make_table
-from src.models.rf import _fit, _grid
+from src.models.rf_tabular import _fit, _grid
 from src.utils.exp_config import load_exp_config
 
 

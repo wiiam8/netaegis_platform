@@ -1,0 +1,67 @@
+{
+  "model": "xgboost",
+  "labels": "origin",
+  "bot_macro_policy": "include",
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - XSS"
+  ],
+  "classes_in_benchmark_fit": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "SSH-Patator",
+    "Web Attack - XSS"
+  ],
+  "zero_shot_classes_in_fold": [
+    "PortScan",
+    "Web Attack - Brute Force"
+  ],
+  "fold": 0,
+  "seed": 42,
+  "features": 69,
+  "train_fold_rows": 1005516,
+  "validation_fold_rows": 329832,
+  "selected_full_train_rows": 1642910,
+  "fold_train_rows": [
+    1005516,
+    962696,
+    954789,
+    944635,
+    1059468
+  ],
+  "rounds_or_trees": 199,
+  "fit_seconds": 641.1471207999857,
+  "model_memory_bytes": 5244334,
+  "model_compressed_bytes": 5244334,
+  "estimated_five_oof_fits_seconds": 3141.6690967444506,
+  "estimated_one_full_seed_seconds": 1047.5686276832039,
+  "estimated_ten_seed_fits_seconds": 10475.686276832039,
+  "estimated_fifteen_fits_seconds": 13617.355373576489,
+  "time_estimate_method": "extrapolation linéaire selon le nombre de lignes entraînées",
+  "xgboost_version": "3.4.1",
+  "rf_parameters": null,
+  "xgboost_parameters": {
+    "max_depth": 11,
+    "min_child_weight": 1.8671451331962814,
+    "subsample": 0.5913611870890207,
+    "colsample_bytree": 0.6938222860888561,
+    "lambda": 0.0391897449266567,
+    "alpha": 3.294464426704278
+  },
+  "effective_work": 200097684,
+  "process_peak_working_set_bytes": 2509537280
+}

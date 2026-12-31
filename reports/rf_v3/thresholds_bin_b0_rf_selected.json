@@ -1,0 +1,21 @@
+{
+  "variant": "b0",
+  "data_variant": "v3",
+  "model": {
+    "n_estimators": 100,
+    "max_features": "sqrt",
+    "max_samples": 0.5,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "bootstrap": true,
+    "n_jobs": -1,
+    "compression": 3
+  },
+  "target_fpr": 0.01,
+  "oof_rows": 1649128,
+  "threshold_fpr_1pct": 0.1771685928106308,
+  "achieved_fpr": 0.009994896449647886,
+  "threshold_f1_max": 0.09711771458387375,
+  "f1_max": 0.8250032869405157,
+  "scores_equal_to_threshold": 3
+}

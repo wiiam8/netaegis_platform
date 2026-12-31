@@ -19,10 +19,10 @@ import torch
 import torch.nn.functional as F
 from sklearn.metrics import average_precision_score, f1_score
 
-from src.eval.metrics import choose_threshold
-from src.graph.build import EdgeTable, build_edge_table, make_snapshot, snapshot_specs
+from src.eval.project_metrics import choose_threshold
+from src.graph.snapshots import EdgeTable, build_edge_table, make_snapshot, snapshot_specs
 from src.models.flows import feature_columns, load_flows
-from src.models.sage_gat_gcn import MODEL_NAMES, build_model
+from src.models.gnn_flow import MODEL_NAMES, build_model
 from src.utils.exp_config import load_exp_config, predictions_dir
 from src.utils.predictions import log_timing, make_predictions, write_multiclass_predictions, write_predictions
 from src.utils.seeding import seed_everything
@@ -227,7 +227,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", required=True, choices=MODEL_NAMES)
     parser.add_argument("--task", default="bin", choices=["bin", "multi"])
-    parser.add_argument("--source", choices=["fake", "real"])
+    parser.add_argument("--source", choices=["fake", "synthetic", "real"])
     parser.add_argument("--seeds", type=int, nargs="+")
     parser.add_argument("--window", type=float, help="W en secondes (0 = sans fenêtre)")
     parser.add_argument("--representation", choices=["A", "B"])

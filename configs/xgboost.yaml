@@ -1,0 +1,101 @@
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  processed_v3: data/processed_v3
+  labels_v2_all: data/processed/labels_v2_all.parquet
+  feature_list: models/features.json
+  model_dir: models/xgboost
+  prediction_dir: predictions/xgboost
+  report_dir: reports/xgboost
+  oof_metrics_csv: reports/xgboost/oof_fold_metrics_bin.csv
+  summary_report: reports/xgboost_report.md
+  summary_csv: reports/xgboost_report.csv
+  audit_metrics_csv: reports/xgboost_audit_metrics.csv
+  importance_csv: reports/xgboost_feature_importance.csv
+  data_config: configs/data.yaml
+  labels_config: configs/labels.yaml
+  model_dir_v3: models/xgboost_v3
+  prediction_dir_v3: predictions/xgboost_v3
+  report_dir_v3: reports/xgboost_v3
+  summary_report_v3: reports/xgboost_v3.md
+  summary_csv_v3: reports/xgboost_v3_metrics.csv
+  recall_csv_v3: reports/xgboost_v3_recall.csv
+  progress_report_v3: reports/xgboost_v3_progress.md
+  p2_fold_mapping: data/processed/p2_folds.parquet
+  p2_scaler_dir: models/p2
+  model_dir_p2: models/xgboost_p2
+  prediction_dir_p2: predictions/xgboost_p2
+  report_dir_p2: reports/xgboost_p2
+  summary_report_p2: reports/xgboost_p2.md
+  metrics_csv_p2: reports/xgboost_p2_metrics.csv
+  recall_csv_p2: reports/xgboost_p2_class_recall.csv
+  comparison_csv_p2: reports/xgboost_p2_comparison.csv
+  shap_report_v3: reports/xgboost_v3_shap.md
+  shap_global_csv_v3: reports/xgboost_v3_shap_global.csv
+  shap_class_csv_v3: reports/xgboost_v3_shap_by_class.csv
+  shap_direction_csv_v3: reports/xgboost_v3_shap_direction.csv
+  shap_gain_csv_v3: reports/xgboost_v3_shap_gain_comparison.csv
+  shap_figure_dir: reports/figures
+  m4_synthesis_report: reports/m4_xgboost_synthese.md
+  model_dir_v3_logz: models/xgboost_v3_logz
+  prediction_dir_v3_logz: predictions/xgboost_v3_logz
+  report_dir_v3_logz: reports/xgboost_v3_logz
+  logz_metrics_csv: reports/xgboost_v3_logz/model_comparison.csv
+  logz_report: reports/normalization_v3_logz.md
+  logz_xgb_threshold: reports/xgboost_v3/thresholds_bin_v3_b0.json
+  logz_xgb_reference_prediction_dir: predictions/xgboost_v3
+
+data_variant: v2
+seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+search_seed: 42
+n_trials: 25
+cv_folds: 5
+search_folds: [0, 1, 2]
+multiclass_blocks: [train, test]
+undersampling_benign_train: false
+benign_to_attack_ratio: 1.0
+
+p2:
+  seed: 42
+  n_estimators: 199
+  folds:
+    - day_Tuesday
+    - day_Wednesday
+    - day_Thursday
+    - day_Friday
+    - family_bruteforce
+    - family_dos
+    - family_web
+    - family_recon
+    - family_bot
+  threshold:
+    method: validation_benign_fpr
+    target_fpr: 0.01
+
+shap_v3:
+  seed: 42
+  attack_sample_per_class: 1500
+  benign_sample: 15000
+  cross_check_rows: 200
+  dependence_max_rows: 5000
+
+fixed:
+  booster: gbtree
+  tree_method: hist
+  eta: 0.05
+  n_estimators: 3000
+  early_stopping_rounds: 100
+  n_jobs: 4
+  eval_metric:
+    bin: aucpr
+    multi: mlogloss
+
+search_space:
+  max_depth: [5, 14]
+  min_child_weight: [1, 7]
+  subsample: [0.55, 0.95]
+  colsample_bytree: [0.4, 0.9]
+  lambda: [0.01, 30.0]
+  alpha: [0.002, 6.0]
+

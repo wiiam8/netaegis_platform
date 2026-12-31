@@ -4,6 +4,7 @@ paths:
   embeddings: data/processed/embeddings      # <encodeur>/<split>.npz
   predictions: data/processed/predictions    # <modèle>_<split>.parquet (format commun)
   fake_predictions: data/interim/fake_predictions
+  team_predictions: predictions              # <dossier>/<tag>_seed<N>.parquet (M1 : e_graphsage, M2 : sage_gat_gcn, M4 : xgboost…)
   checkpoints: models/m3
   reports: reports/m3
   explanations: data/processed/explanations.json   # écrit par src/explain (M1/M2), lu par le dashboard
